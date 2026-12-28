@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Klodser</title>
+<meta name="description" content="Klodser, a calm screensaver: 2x4 bricks drop on top of each other, in black, red, yellow, blue, green, white or all together, with the number of possible combinations for 2 to 15 bricks">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The caption font, Figtree, is packed into this file. Its licence:
+%OFL%-->
+<style>
+@font-face{font-family:Figtree;font-weight:500;src:url(data:font/woff2;base64,%FONT%) format("woff2")}
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#070809;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .26s}
+canvas.on{opacity:1}
+body.idle,body.idle *{cursor:none}
+#bar{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;padding:6px;border-radius:14px;background:rgba(12,13,15,.55);transition:opacity .6s}
+#bar[hidden]{display:none}
+button{border:0;background:none;color:#eef0f2;font:500 14px Figtree,system-ui,sans-serif;cursor:pointer;border-radius:9px;min-height:36px}
+button.c{width:36px;padding:0;display:grid;place-items:center}
+button.c::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+button.c[aria-checked=true]{box-shadow:inset 0 0 0 2px #eef0f2}
+#b{padding:0 12px}
+button:hover{background:rgba(255,255,255,.12)}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body.idle #bar:not(.stay){opacity:0}
+@media (max-width:1100px){#bar{bottom:auto;top:max(12px,env(safe-area-inset-top));right:12px}}
+p{position:fixed;inset:0;margin:0;display:grid;place-content:center;text-align:center;color:#b9bec5;font:500 16px/1.5 Figtree,system-ui,sans-serif;padding:24px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){canvas,#bar{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Bricks drop on top of each other one by one while the number of possible combinations grows"></canvas>
+<p id="no" hidden>This picture needs WebGL 2, which this browser has turned off.</p>
+<div id="bar" hidden><div id="colours" role="radiogroup" aria-label="Colour" style="display:flex;gap:2px"></div><button id="b" type="button">Full screen</button></div>
+<script>%CORE%</script>
+<script>%ROOMS%</script>
+<script>%GL%</script>
+<script type="text/plain" id="shade">%SHADE%</script>
+<script>
+(function () {
+  var NAMES = { black: ['Black', '#17191c'], red: ['Red', '#d0121b'], yellow: ['Yellow', '#ffd400'], blue: ['Blue', '#0f5fc4'], green: ['Green', '#0e8a3a'], white: ['White', '#f4f1ea'], multicolour: ['Multicolour', 'conic-gradient(#d0121b 0 20%,#ffd400 0 40%,#0e8a3a 0 60%,#0f5fc4 0 80%,#f4f1ea 0)'] };
+  var c = document.getElementById('c'), b = document.getElementById('b'), bar = document.getElementById('bar'), list = document.getElementById('colours'), body = document.body, draw = null;
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches, scale = 1, last = 0, slow = 0, frames = 0, before = 0, settled = false, idle = 0, change = 0;
+  function memory(k, v) { try { if (v === undefined) return localStorage.getItem('klodser-' + k); localStorage.setItem('klodser-' + k, v); } catch (e) { return null; } }
+  var colour = NAMES[memory('colour')] ? memory('colour') : 'black', build = Math.max(0, parseInt(memory('build'), 10) || 0), shown = colour, age = still ? 9 : 0, time = build * Klodser.LENGTH + (still ? 37 : .8);
+  function start() {
+    shown = colour;
+    try { draw = KlodserGL(c, document.getElementById('shade').textContent, ROOMS[shown], 'Figtree'); } catch (e) { console.error(e); draw = null; }
+    if (!draw) { document.getElementById('no').hidden = false; c.hidden = true; }
+    bar.hidden = !draw;
+  }
+  function size() { // as sharp as the screen, but never more than 4K
+    var d = Math.min(devicePixelRatio || 1, 2), w = innerWidth * d, h = innerHeight * d, k = Math.min(1, Math.sqrt(8294400 / (w * h || 1))) * scale;
+    w = Math.max(2, Math.round(w * k)); h = Math.max(2, Math.round(h * k));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  }
+  function paint() { size(); draw(Klodser.frame(time, c.width, c.height, ROOMS[shown], { age: age })); }
+  function tick(now) {
+    if (still) return;
+    requestAnimationFrame(tick);
+    var d = now - last; if (d < 9.5 || !draw) return; // 60 pictures a second is plenty, also on a 120 Hz screen
+    last = now; if (d > 250) d = 16;
+    time += d / 1000; age += d / 1000;
+    var at = Math.floor(time / Klodser.LENGTH); if (at !== build) {
+      build = at; memory('build', at + 1);
+      if (at % 10 === 0 && scale < 1) { scale = Math.min(1, scale / .8); settled = false; before = frames = slow = 0; } // now and then, see if a sharper picture works again
+    }
+    if (++frames > 30 && !settled) { // softer picture before a jerky one, but only if that helps
+      slow += d;
+      if (frames === 90) {
+        slow /= 60;
+        if (before && slow > before * .9) { scale /= .8; settled = true; } else if (slow > 24 && scale > .5) { before = slow; scale *= .8; } else before = 0;
+        frames = 0; slow = 0;
+      }
+    }
+    paint();
+  }
+  function mark() { [].forEach.call(list.children, function (e) { var on = e.dataset.c === colour; e.setAttribute('aria-checked', on); e.tabIndex = on ? 0 : -1; }); }
+  function choose(n) {
+    if (n === colour) return;
+    colour = n; memory('colour', n); mark(); c.classList.remove('on'); clearTimeout(change);
+    change = setTimeout(function () { shown = colour; if (draw) { draw.enter(ROOMS[shown]); paint(); } c.classList.add('on'); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 260);
+  }
+  Object.keys(NAMES).forEach(function (n) {
+    var e = document.createElement('button'); e.type = 'button'; e.className = 'c'; e.dataset.c = n; e.title = NAMES[n][0]; e.setAttribute('role', 'radio'); e.setAttribute('aria-label', NAMES[n][0]); e.style.setProperty('--c', NAMES[n][1]);
+    e.addEventListener('click', function () { choose(n); }); list.appendChild(e);
+  });
+  list.addEventListener('keydown', function (e) {
+    var s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], k = Object.keys(NAMES); if (!s) return;
+    e.preventDefault(); choose(k[(k.indexOf(colour) + s + k.length) % k.length]); list.querySelector('[aria-checked=true]').focus();
+  });
+  function wake() { body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(function () { body.classList.add('idle'); }, 2600); }
+  function full() { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); }
+  function label() { b.textContent = still ? 'Play' : document.fullscreenElement ? 'Exit full screen' : 'Full screen'; bar.classList.toggle('stay', still); b.hidden = !(still || document.fullscreenEnabled); }
+  b.addEventListener('click', function () { if (still) { still = false; time = build * Klodser.LENGTH; age = 9; label(); requestAnimationFrame(tick); } else full(); });
+  var asleep = false;                 // a tap that only wakes the hidden buttons must not press one
+  addEventListener('pointerdown', function () { asleep = !still && body.classList.contains('idle'); });
+  bar.addEventListener('click', function (e) { if (asleep && e.detail) e.stopPropagation(); }, true);
+  c.addEventListener('dblclick', full);
+  addEventListener('keydown', function (e) { if (e.key === 'f' && !e.metaKey && !e.ctrlKey && document.fullscreenEnabled) full(); wake(); });
+  ['pointermove', 'pointerdown'].forEach(function (n) { addEventListener(n, wake); });
+  document.addEventListener('fullscreenchange', label);
+  addEventListener('resize', function () { if (still && draw) paint(); });
+  c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); draw = null; });
+  c.addEventListener('webglcontextrestored', function () { start(); if (still && draw) paint(); });
+  Promise.race([document.fonts.load('500 40px Figtree').catch(function () {}), new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
+    start(); label(); mark(); wake(); if (!draw) return;
+    memory('build', build + 1);         // the next visit starts with a new build
+    paint(); c.classList.add('on'); requestAnimationFrame(tick);
+  });
+})();
+</script>
+</body>
+</html>

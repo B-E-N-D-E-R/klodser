@@ -1,0 +1,56 @@
+#include <metal_stdlib>
+using namespace metal;
+#define vec2 float2
+#define vec3 float3
+#define vec4 float4
+#define TEXB(uv) bg.sample(smp, uv)
+#define TEXV(uv) vis.sample(smp, (uv) + 0.5 / float2(vis.get_width(), vis.get_height()))
+constexpr sampler smp(filter::linear, address::clamp_to_edge);
+
+struct Look {
+constant float4 *U; texture2d<float> bg; texture2d<float> vis;
+//SHADE//
+};
+
+struct Full { float4 pos [[position]]; float2 uv; };
+vertex Full fullV(uint i [[vertex_id]]) {
+	float2 q = float2((i << 1) & 2, i & 2); Full o;
+	o.pos = float4(q * 2.0 - 1.0, 0.999999, 1.0); o.uv = float2(q.x, 1.0 - q.y); return o;
+}
+fragment float4 shadowF(Full in [[stage_in]], constant float4 *U [[buffer(0)]], texture2d<float> bg [[texture(0)]]) {
+	Look l{U, bg, bg}; return l.floorShadow(in.uv, in.pos.xy);
+}
+fragment float4 softF(Full in [[stage_in]], texture2d<float> raw [[texture(0)]]) { // smoothed over 6 x 6 pixels, so its middle sits half a pixel off
+	int2 p = int2(in.pos.xy), e = int2(raw.get_width(), raw.get_height()) - 1; float4 c = float4(0.0);
+	for (int i = -3; i < 3; i++) for (int j = -3; j < 3; j++) c += raw.read(uint2(clamp(p + int2(i, j), int2(0), e)));
+	return c / 36.0;
+}
+fragment float4 roomF(Full in [[stage_in]], constant float4 *U [[buffer(0)]], texture2d<float> bg [[texture(0)]], texture2d<float> vis [[texture(1)]]) {
+	Look l{U, bg, vis}; float2 n = in.uv * 2.0 - 1.0; n.x -= U[3].w;
+	float2 b = 0.5 + 0.5 * n * float2(U[1].w, U[2].w) / U[5].xy;
+	return float4(l.display(l.floorColour(b), in.pos.xy), 1.0);
+}
+struct Corner { packed_float3 p, n; };
+struct Brick {
+	float4 pos [[position]];
+	float3 wp [[centroid_perspective]], lp [[centroid_perspective]], ln [[centroid_perspective]];
+	int id [[flat]];
+};
+vertex Brick brickV(uint i [[vertex_id]], uint k [[instance_id]], const device Corner *m [[buffer(1)]], constant float4 *U [[buffer(0)]]) {
+	float4 A = U[32 + 3 * k], B = U[33 + 3 * k], C = U[34 + 3 * k]; float3 a = float3(m[i].p), q = a - float3(A.w, B.w, C.w); Brick o;
+	o.wp = A.xyz * q.x + B.xyz * q.y + C.xyz * q.z; o.lp = a; o.ln = float3(m[i].n); o.id = int(k);
+	float3 d = o.wp - U[0].xyz; float f = dot(d, U[3].xyz);
+	o.pos = float4(dot(d, U[1].xyz) / U[1].w + U[3].w * f, dot(d, U[2].xyz) / U[2].w, f - 10.0, f); return o;
+}
+fragment float4 brickF(Brick in [[stage_in]], constant float4 *U [[buffer(0)]], texture2d<float> bg [[texture(0)]], texture2d<float> vis [[texture(1)]]) {
+	Look l{U, bg, vis}; return float4(l.display(l.brickColour(in.wp, in.lp, in.ln, in.id), in.pos.xy), 1.0);
+}
+struct Glyph { packed_float4 at, uv; float a; };
+struct Ink { float4 pos [[position]]; float2 uv; float a; };
+vertex Ink textV(uint i [[vertex_id]], uint k [[instance_id]], constant Glyph *g [[buffer(1)]]) {
+	float4 at = float4(g[k].at), uv = float4(g[k].uv); float2 t = float2(i & 1, i >> 1); Ink o;
+	o.pos = float4(mix(at.xy, at.zw, t), 0.0, 1.0); o.uv = mix(uv.xy, uv.zw, t); o.a = g[k].a; return o;
+}
+fragment float4 textF(Ink in [[stage_in]], constant float4 *ink [[buffer(0)]], texture2d<float> atlas [[texture(0)]]) {
+	return float4(ink[0].xyz, atlas.sample(smp, in.uv).r * in.a);
+}

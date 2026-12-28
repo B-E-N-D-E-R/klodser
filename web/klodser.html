@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Klodser</title>
+<meta name="description" content="Klodser, a calm screensaver: 2x4 bricks drop on top of each other, in black, red, yellow, blue, green, white or all together, with the number of possible combinations for 2 to 15 bricks">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The caption font, Figtree, is packed into this file. Its licence:
+Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+<style>
+@font-face{font-family:Figtree;font-weight:500;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#070809;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .26s}
+canvas.on{opacity:1}
+body.idle,body.idle *{cursor:none}
+#bar{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;padding:6px;border-radius:14px;background:rgba(12,13,15,.55);transition:opacity .6s}
+#bar[hidden]{display:none}
+button{border:0;background:none;color:#eef0f2;font:500 14px Figtree,system-ui,sans-serif;cursor:pointer;border-radius:9px;min-height:36px}
+button.c{width:36px;padding:0;display:grid;place-items:center}
+button.c::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+button.c[aria-checked=true]{box-shadow:inset 0 0 0 2px #eef0f2}
+#b{padding:0 12px}
+button:hover{background:rgba(255,255,255,.12)}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body.idle #bar:not(.stay){opacity:0}
+@media (max-width:1100px){#bar{bottom:auto;top:max(12px,env(safe-area-inset-top));right:12px}}
+p{position:fixed;inset:0;margin:0;display:grid;place-content:center;text-align:center;color:#b9bec5;font:500 16px/1.5 Figtree,system-ui,sans-serif;padding:24px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){canvas,#bar{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Bricks drop on top of each other one by one while the number of possible combinations grows"></canvas>
+<p id="no" hidden>This picture needs WebGL 2, which this browser has turned off.</p>
+<div id="bar" hidden><div id="colours" role="radiogroup" aria-label="Colour" style="display:flex;gap:2px"></div><button id="b" type="button">Full screen</button></div>
+<script>// The show itself: which brick drops where and when, and every number the picture needs.
+// Plain JavaScript with no page access, so the web page and the Mac screensaver run the same file.
+var Klodser = (function () {
+  var H = 1.2, PI = Math.PI;
+  var COUNT = [null, '1', '24', '1560', '119580', '10166403', '915103765', '85747377755', '8274075616387',
+    '816630819554486', '82052796578652749', '8364925094730088313', '863071731980723687036',
+    '89954228555531380536027', '9456800000000000000000000', '1001600000000000000000000000'];
+  var EXACT = 13; // 14 and 15 are estimates, rounded to five figures
+  var FIRST = 2.0, STEP = 1.55, HOLD = 9, FADE = 2.4, DARK = 0.5, N = 15;
+  var PACE = .7;  // the times above are for full speed, the show runs at 70 % of it
+  var LENGTH = (FIRST + STEP * (N - 1) + HOLD + FADE + DARK) / PACE;
+
+  function rng(s) { s = (s * 2654435761 + 1013904223) >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function commas(s) { return s.replace(/\B(?=(\d{3})+$)/g, ','); }
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function smooth(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+
+  function seen(b, k, yaw) { // how much of brick k shows past the bricks b, looking down at about 20 degrees
+    var d = [.94 * Math.sin(-yaw), -.94 * Math.cos(-yaw), .342], w = k.o ? 2 : 4, h = 6 - w, all = 0, open = 0;
+    function look(x, y, z, a) {
+      all += a;
+      if (!b.some(function (q) {
+        var lo = [q.x, q.y, q.z * H], hi = [q.x + (q.o ? 2 : 4), q.y + (q.o ? 4 : 2), q.z * H + H], p = [x, y, z], t0 = .001, t1 = 1e9;
+        for (var i = 0; i < 3; i++) { var u = (lo[i] - p[i]) / d[i], v = (hi[i] - p[i]) / d[i]; t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v)); }
+        return t0 < t1;
+      })) open += a;
+    }
+    for (var i = 0; i < w; i++) for (var j = 0; j < h; j++) look(k.x + i + .5, k.y + j + .5, k.z * H + H, d[2]);
+    for (i = 0; i < w; i++) look(k.x + i + .5, d[1] > 0 ? k.y + h : k.y, k.z * H + H / 2, H * Math.abs(d[1]));
+    for (j = 0; j < h; j++) look(d[0] > 0 ? k.x + w : k.x, k.y + j + .5, k.z * H + H / 2, H * Math.abs(d[0]));
+    return open / all;
+  }
+  // Drops bricks one at a time onto whatever is below, each spot picked at random.
+  function plan(seed, yawOf) {
+    for (var go = 0; ; go++) {
+      var R = rng(seed * 977 + go), top = {}, b = [{ x: 0, y: 0, z: 0, o: R() < .5 ? 0 : 1 }];
+      var put = function (k) { for (var i = 0; i < (k.o ? 2 : 4); i++) for (var j = 0; j < (k.o ? 4 : 2); j++) top[(k.x + i) + ',' + (k.y + j)] = k.z + 1; };
+      put(b[0]);
+      while (b.length < N) {
+        var c = [], sum = 0, x0 = 99, x1 = -99, y0 = 99, y1 = -99, mx = 0, my = 0;
+        b.forEach(function (k) { var w = k.o ? 2 : 4, h = 6 - w; x0 = Math.min(x0, k.x); x1 = Math.max(x1, k.x + w); y0 = Math.min(y0, k.y); y1 = Math.max(y1, k.y + h); mx += k.x + w / 2; my += k.y + h / 2; });
+        mx /= b.length; my /= b.length;
+        for (var o = 0; o < 2; o++) { var w = o ? 2 : 4, h = 6 - w;
+          for (var x = x0 - w + 1; x < x1; x++) for (var y = y0 - h + 1; y < y1; y++) {
+            var z = 0; for (var i = 0; i < w; i++) for (var j = 0; j < h; j++) z = Math.max(z, top[(x + i) + ',' + (y + j)] || 0);
+            if (!z || z > 6) continue;
+            if (Math.max(x1, x + w) - Math.min(x0, x) > 11 || Math.max(y1, y + h) - Math.min(y0, y) > 11) continue;
+            var d = Math.hypot(x + w / 2 - mx, y + h / 2 - my), p = Math.exp(-d * d / 26) * Math.exp(-.28 * z);
+            c.push([p, { x: x, y: y, z: z, o: o }]); sum += p;
+          } }
+        var hit = null;
+        while (c.length && !hit) { // a brick must be in plain sight when it lands, the last one most of all
+          var r = R() * sum, q = 0; while (q < c.length - 1 && (r -= c[q][0]) > 0) q++;
+          if (!yawOf || seen(b, c[q][1], yawOf(b.length)) >= (b.length === N - 1 ? .6 : .35)) hit = c[q][1]; else { sum -= c[q][0]; c.splice(q, 1); }
+        }
+        if (!hit) break;
+        b.push(hit); put(hit);
+      }
+      var layers = Math.max.apply(null, b.map(function (k) { return k.z; })) + 1;
+      if (b.length === N && layers >= 6) return b;
+    }
+  }
+  function middle(b, n) { // middle of the first n bricks
+    var a = [99, -99, 99, -99, 99, -99];
+    for (var i = 0; i < n; i++) { var k = b[i], w = k.o ? 2 : 4; a[0] = Math.min(a[0], k.x); a[1] = Math.max(a[1], k.x + w); a[2] = Math.min(a[2], k.y); a[3] = Math.max(a[3], k.y + 6 - w); a[4] = Math.min(a[4], k.z * H); a[5] = Math.max(a[5], k.z * H + H); }
+    return [(a[0] + a[1]) / 2, (a[2] + a[3]) / 2, (a[4] + a[5]) / 2];
+  }
+  var plans = {};
+  function show(i) { // the i-th build, with what is needed to animate it
+    if (plans[i]) return plans[i];
+    var R = rng(i + 5000), s = { mids: [], clear: [], quarter: Math.floor(R() * 4), way: R() < .5 ? -1 : 1, turn: [] };
+    var b = s.bricks = plan(i + 1, function (n) { return yawAt(s, FIRST + STEP * n); });
+    for (var n = 1, high = 0; n <= N; n++) { s.clear.push(Math.max(high - b[n - 1].z, 0) * H + .5); high = Math.max(high, b[n - 1].z + 1); s.mids.push(middle(b, n)); s.turn.push((R() < .5 ? -1 : 1) * (.25 + .3 * R())); }
+    s.colour = []; // for the multicolour room: any of its six, but never the colour of a brick it touches
+    for (var go = 0, stuck = true; stuck && go < 200; go++) { stuck = false; s.colour = []; b.forEach(function (k, n) {
+      var w = k.o ? 2 : 4, free = [0, 1, 2, 3, 4, 5].filter(function (c) { return !b.some(function (q, m) {
+        return m < n && s.colour[m] === c && Math.abs(q.z - k.z) < 2 && q.x <= k.x + w && k.x <= q.x + (q.o ? 2 : 4) && q.y <= k.y + 6 - w && k.y <= q.y + (q.o ? 4 : 2); }); });
+      if (!free.length) { stuck = true; free = [0, 1, 2, 3, 4, 5]; }
+      var used = free.map(function (c) { return s.colour.filter(function (x) { return x === c; }).length; }), least = Math.min.apply(null, used);
+      free = free.filter(function (c, m) { return go || used[m] === least; }); s.colour.push(free[Math.floor(R() * free.length)]);
+    }); }
+    var keep = {}; keep[i] = s; if (plans[i - 1]) keep[i - 1] = plans[i - 1]; plans = keep; return s;
+  }
+  function mul(a, b) { var r = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) r.push(a[3 * i] * b[j] + a[3 * i + 1] * b[3 + j] + a[3 * i + 2] * b[6 + j]); return r; }
+  function rotZ(a) { var c = Math.cos(a), s = Math.sin(a); return [c, -s, 0, s, c, 0, 0, 0, 1]; }
+  function rotX(a) { var c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, c, -s, 0, s, c]; }
+  function rotY(a) { var c = Math.cos(a), s = Math.sin(a); return [c, 0, s, 0, 1, 0, -s, 0, c]; }
+  function app(m, v) { return [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]]; }
+
+  var FALL = 1.4, SOFT = .13;
+  function height(x, from) { // height above its place, x seconds after touching down (negative = still falling)
+    if (x >= 0) return 0;
+    var w = -x / FALL; return from * (w * SOFT + (1 - SOFT) * Math.pow(w, 2.3)); // eases off, then lands with a little speed left
+  }
+  // The build turns slowly past its best angle, never stopping or going back while it is in view.
+  var VIEW = 53 * PI / 180, SWEEP = 46 * PI / 180, FOLLOW = 1.5;
+  function drift(s, t) { return s.way * SWEEP * (t / (LENGTH * PACE) - .5); }
+  function yawAt(s, t, turn) { return turn !== undefined ? turn : s.quarter * PI / 2 + VIEW + drift(s, t); }
+  // Rows that take a world point into each brick's own frame.
+  function bricksAt(s, t, mid, turn, from, rise) {
+    var b = s.bricks, m = [0, 0, 0], prev = [0, 0, 0], sink = 0, lx = 0, ly = 0, n = 0, rows = [], lift = [], i;
+    for (i = 0; i < N; i++) {
+      var x = t - FIRST - i * STEP;
+      if (x > -FALL) n = i + 1;
+      var g = i === 0 ? 1 : x <= 0 ? 0 : 1 - (1 + x / .55) * Math.exp(-x / .55), c = s.mids[i];
+      for (var a = 0; a < 3; a++) m[a] += (c[a] - prev[a]) * g;
+      prev = c;
+      if (x > 0) { var e = Math.exp(-2.6 * x) * Math.sin(x * 2 * PI / 1.15), k = b[i], w = k.o ? 2 : 4; sink -= .2 * e; lx += (k.x + w / 2 - c[0]) * e; ly += (k.y + 3 - w / 2 - c[1]) * e; }
+    }
+    var R = mul(mul(rotX(-ly * .0032), rotY(lx * .0032)), rotZ(yawAt(s, t, turn)));
+    var bob = .1 * Math.sin(t * .8);
+    for (i = 0; i < n; i++) {
+      var q = b[i], ww = q.o ? 2 : 4, y = t - FIRST - i * STEP, h = height(y, from), f = clamp((h - s.clear[i]) / 6, 0, 1); // straightens out before it reaches the build
+      var own = mul(rotZ((q.o ? PI / 2 : 0) + s.turn[i] * smooth(f * 1.6)), rotX(s.turn[i] * .22 * smooth(f)));
+      var M = mul(R, own), P = app(R, [q.x + ww / 2 - m[0], q.y + 3 - ww / 2 - m[1], q.z * H + H / 2 - m[2] + h]);
+      P[2] += mid + sink + bob + rise; lift.push(h + rise);
+      for (var r = 0; r < 3; r++) { var ax = [M[r], M[3 + r], M[6 + r]]; rows.push(ax[0], ax[1], ax[2], -(ax[0] * P[0] + ax[1] * P[1] + ax[2] * P[2])); }
+    }
+    return { rows: rows, n: n, lift: lift };
+  }
+
+  // The caption as single glyphs, so digits can glide in. Units: px on a 1920 px wide picture, from the bottom left.
+  // It reads as one sentence over three lines: This is one of / 8,274,075,616,387 / ways to combine 8 bricks.
+  var SMALL = 11.5, BIG = 20, LEFT = 64, SPACE = .244, words = []; // words: all the caption can ever need, so it can be drawn ahead
+  [BIG, SMALL].forEach(function (z) { '0123456789,'.split('').forEach(function (d) { words.push([d, z]); }); });
+  ['This is one of', 'about', 'ways to combine', 'bricks'].forEach(function (w) { words.push([w, SMALL]); });
+  function digits(str, x, size) { return str.split('').map(function (d) { var p = { s: d, x: x, tab: true }; x += (d === ',' ? .29 : .6) * size; return p; }); }
+  function opening(n) { var r = [{ s: 'This is one of', x: LEFT }]; if (n > EXACT) r.push({ s: 'about', x: LEFT + (5.911 + SPACE) * SMALL }); return r; }
+  function closing(n) {
+    var x = LEFT + (7.663 + SPACE) * SMALL, d = '' + n;
+    return [{ s: 'ways to combine', x: LEFT }].concat(digits(d, x, SMALL), { s: 'bricks', x: x + (.6 * d.length + SPACE) * SMALL });
+  }
+  function caption(t, out, ink) {
+    var gl = [], n = 0, i; for (i = 0; i < N; i++) if (t >= FIRST + i * STEP) n = i + 1;
+    if (n < 2) return gl;               // one brick alone has nothing to combine with
+    var since = t - FIRST - (n - 1) * STEP, gone = 1 - smooth(since / .18), come = smooth((since - .18) / .25);
+    function word(p, y, size, alpha) { if (alpha * out > 0) gl.push({ s: p.s, x: p.x, y: y, size: size, a: alpha * out, tab: !!p.tab }); }
+    function line(now, was, y) {        // what stays the same stands still, the rest goes before the new comes
+      function has(l, p) { return l.some(function (q) { return q.s === p.s && q.x === p.x; }); }
+      was.forEach(function (p) { if (!has(now, p)) word(p, y, SMALL, ink * gone); });
+      now.forEach(function (p) { word(p, y, SMALL, ink * (has(was, p) ? 1 : come)); });
+    }
+    line(opening(n), n > 2 ? opening(n - 1) : [], 95);
+    line(closing(n), n > 2 ? closing(n - 1) : [], 54);
+    if (n > 2) digits(commas(COUNT[n - 1]), LEFT, BIG).forEach(function (p, j) { var g = smooth((since - j * .008) / .2); word(p, 71 + 3 * g, BIG, .97 * (1 - g)); });
+    digits(commas(COUNT[n]), LEFT, BIG).forEach(function (p, j) { var g = smooth((since - .2 - j * .008) / .4); word(p, 71 - 5 * (1 - g), BIG, .97 * g); });
+    return gl;
+  }
+
+  // room: numbers baked with the picture of the empty room (see rooms.js). w, h: size of the picture in pixels.
+  function frame(time, w, h, room, opt) {
+    opt = opt || {};
+    var i = Math.floor(time / LENGTH), t = (time - i * LENGTH) * PACE, s = show(i), U = [];
+    var over = clamp((t - (LENGTH * PACE - FADE - DARK)) / FADE, 0, 1), out = 1 - smooth(room.coloured ? over * 2 : over);
+    var dim = (room.coloured ? 1 : Math.min(smooth((t + .1) / 1.8), out)) * smooth((opt.age === undefined ? 9 : opt.age) / 1.2); // a black room fades out between builds, a coloured one stays and the build lifts away
+    var asp = w / h, tx = room.tan, ty = tx / asp, least = tx * 9 / 16; if (ty < least) { ty = least; tx = ty * asp; } if (tx < room.tan * .5) { tx = room.tan * .5; ty = tx / asp; }
+    var far = 0; for (var e0 = 0; e0 < 3; e0++) far += room.fwd[e0] * ((e0 === 2 ? room.mid : 0) - room.pos[e0]);
+    var from = Math.max(13, ty * far * 1.15 + 6); // starts out of sight above any shape of screen
+    var b = opt.still ? { rows: opt.still, n: opt.still.length / 12 } : bricksAt(s, t, room.mid, opt.turn, from, room.coloured ? 1.25 * from * Math.pow(over, 2.4) : 0);
+    var push = function (a, d) { U.push(a[0], a[1], a[2], d || 0); };
+    push(room.pos, time); push(room.right, tx); push(room.up, ty); push(room.fwd, opt.still ? 0 : room.shift);
+    U.push(w, h, b.n, opt.still ? 1 : dim); U.push(room.bake[0], room.bake[1], opt.still ? 0 : (Math.floor(time * 60) % 61) * .0137, 1);
+    push(room.world); push(room.sky);
+    room.lights.forEach(function (l) { push(l.pos, l.size[0]); push(l.x, l.size[1]); push(l.y); push(l.n); });
+    room.lights.forEach(function (l) { push(l.rad); }); room.tint.forEach(function (c) { push(c); });
+    for (var j = 0; j < 192; j++) U.push(b.rows[j] || 0);
+    push(room.plastic);
+    var fo = opt.still || room.coloured ? 0 : FOLLOW * (opt.turn !== undefined ? (opt.turn / PI * 180 % 90 - 53) * PI / 180 : drift(s, t));
+    U.push(Math.cos(fo), Math.sin(fo), 0, 0);
+    for (j = 0; j < 16; j++) U.push(b.lift && b.lift[j] || 0);
+    U.push(room.coloured ? 1 : 0, room.spread || .1, 0, 0);
+    for (j = 0; j < 6; j++) push(room.around ? room.around[j] : [0, 0, 0]);
+    for (j = 0; j < 16; j++) push(room.plastics && !opt.still ? room.plastics[s.colour[j] || 0] : room.plastic);
+    return { U: U, n: b.n, ink: room.ink || [.96, .97, .98], caption: opt.still ? [] : caption(t, out, room.coloured ? .96 : .86), t: t, index: i };
+  }
+
+  // One brick, true to size: 31.8 x 15.8 x 9.6 mm, studs 4.8 mm wide and 1.7 mm high, on an 8 mm grid. x y z nx ny nz per corner.
+  function mesh() {
+    var v = [], ix = [], h = [1.9875, .9875, .6];
+    for (var f = 0; f < 6; f++) { var a = f >> 1, sg = f & 1 ? 1 : -1, p = (a + 1) % 3, q = (a + 2) % 3, k = v.length / 6;
+      for (var i = 0; i < 4; i++) { var o = [0, 0, 0], d = [0, 0, 0]; d[a] = sg; o[a] = sg * h[a]; o[p] = (i & 2 ? 1 : -1) * h[p]; o[q] = (i & 1 ? 1 : -1) * h[q]; v.push(o[0], o[1], o[2], d[0], d[1], d[2]); }
+      if (sg > 0) ix.push(k, k + 2, k + 3, k, k + 3, k + 1); else ix.push(k, k + 3, k + 2, k, k + 1, k + 3); }
+    var S = 48, r = .3, z = .6, top = .8125, prof = [[r, z, 1, 0], [r, top, 1, 0], [r, top, 0, 1], [0, top, 0, 1]];
+    for (var X = 0; X < 4; X++) for (var Y = 0; Y < 2; Y++) { var base = v.length / 6;
+      prof.forEach(function (P, m) { for (var n = 0; n < S; n++) { var w = 2 * PI * n / S, C = Math.cos(w), D = Math.sin(w); v.push(X - 1.5 + P[0] * C, Y - .5 + P[0] * D, P[1], P[2] * C, P[2] * D, P[3]);
+        if (m === 0 || m === 2) { var A = base + m * S + n, B = base + m * S + (n + 1) % S; ix.push(A, B, B + S, A, B + S, A + S); } } }); }
+    return { v: v, i: ix };
+  }
+  // The picture of the empty room, w x h points with one value per light, from its spline grid.
+  function grow(room) {
+    var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', G = room.grid, w = room.w, h = room.h, out = new Float32Array(w * h * 4);
+    function parts(n) { var r = []; for (var i = 0; i < n; i++) { var x = i / (n - 1) * (G - 3), k = Math.min(Math.floor(x), G - 4), t = x - k, u = 1 - t; r.push([k, u * u * u / 6, (3 * t * t * t - 6 * t * t + 4) / 6, (-3 * t * t * t + 3 * t * t + 3 * t + 1) / 6, t * t * t / 6]); } return r; }
+    var X = parts(w), Y = parts(h);
+    for (var l = 0; l < room.coef.length; l++) {
+      var c = [], s = room.coef[l]; for (var i = 0; i < G * G; i++) c.push(room.low[l] + room.step[l] * (64 * A.indexOf(s[2 * i]) + A.indexOf(s[2 * i + 1])));
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+        var v = 0; for (var a = 0; a < 4; a++) for (var b = 0; b < 4; b++) v += Y[y][a + 1] * X[x][b + 1] * c[(Y[y][0] + a) * G + X[x][0] + b];
+        out[4 * (y * w + x) + l] = Math.max(v, 0);
+      }
+    }
+    return out;
+  }
+  return { words: words, frame: frame, mesh: mesh, grow: grow, LENGTH: LENGTH, plan: plan, COUNT: COUNT, commas: commas, PACE: PACE, times: { FIRST: FIRST, STEP: STEP, HOLD: HOLD, FADE: FADE } };
+})();
+</script>
+<script>// One room per colour: camera, lamps, plastic, and the light each lamp leaves on the floor and wall.
+var ROOMS = {
+black: {"w":160,"h":120,"tan":0.230769,"bake":[0.36,0.27],"mid":6.4,"shift":0.1,"pos":[0.0,-56.3816,26.9212],
+"right":[1.0,0.0,0.0],"up":[0.0,0.346424,0.938078],"fwd":[-0.0,0.938078,-0.346424],
+"world":[0.000937443,0.00100255,0.0011406],"sky":[0.06,0.06,0.06],
+"tint":[[0.995104,0.996609,1.00829],[0.921725,0.983326,1.09494],[0.938104,0.97485,1.08704],[0.881126,0.966878,1.15199]],"plastic":[0.00856813,0.00972122,0.0116122],
+"lights":[{"pos":[-14.0,60.0,60.0],"x":[-0.962964,-0.26963,2.54821e-08],"y":[0.193663,-0.691652,0.695781],"n":[0.187604,-0.670012,-0.718254],"size":[60,60],"rad":[2.65258,2.59953,2.51995]},
+{"pos":[28.0,6.0,14.0],"x":[-0.209529,0.977802,1.29524e-07],"y":[-0.250828,-0.0537491,0.966538],"n":[-0.945083,-0.202518,-0.256523],"size":[6,30],"rad":[24.669,25.4648,26.5258]},
+{"pos":[-34.0,-8.0,20.0],"x":[0.22904,-0.973417,-1.43582e-07],"y":[0.353188,0.083103,0.931854],"n":[0.907083,0.213431,-0.362833],"size":[12,12],"rad":[35.3678,33.9531,32.5383]},
+{"pos":[14.0,-44.0,14.0],"x":[0.952926,0.303204,3.51488e-08],"y":[-0.0492436,0.154765,0.986723],"n":[-0.299178,0.940274,-0.162411],"size":[8,34],"rad":[8.1918,8.1918,8.1918]}],
+"grid":20,"low":[-0.00076680063,-0.021351171,-1.2189614e-05,0.00010190779],"step":[1.2465644e-05,0.00012589607,2.2640733e-05,1.6864934e-06],
+"coef":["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"]},
+red: {"name":"red",
+"w":160,"h":120,"coloured":1,"spread":0.075,"ink":[1,1,1],"tan":0.23077,"bake":[0.36,0.27],"mid":6.4,"shift":0.1,"pos":[0.0,-54.813,30.804],
+"right":[1.0,0.0,0.0],"up":[0.0,0.4109,0.91168],"fwd":[-0.0,0.91168,-0.4109],"world":[0,0,0],"sky":[0.38,0.38,0.38],
+"plastic":[0.63076,0.0060488,0.01096],
+"around":[[0.45614,0.13739,0.14001],[0.52317,0.13954,0.14278],[0.43637,0.025359,0.028927],[0.52125,0.21212,0.21458],[0.30473,0.25117,0.2511],[0.78518,0.03286,0.039714]],
+"tint":[[1.0,0.030175,0.039072],[1.0,0.059842,0.068384],[1.0,0.029414,0.037498],[0,0,0]],
+"lights":[{"pos":[-26.0,-9.0,39.0],"x":[0.32711,-0.94499,3.3349e-08],"y":[0.72216,0.24998,0.64497],"n":[0.60949,0.21098,-0.76421],"size":[22,22],"rad":[29.069,29.069,29.069]},
+{"pos":[30.0,10.0,16.0],"x":[-0.31623,0.94868,-1.5415e-07],"y":[-0.27558,-0.09186,0.95688],"n":[-0.90777,-0.30259,-0.29049],"size":[6,26],"rad":[16.528,16.528,16.528]},
+{"pos":[0,0,500],"x":[1,0,0],"y":[0,1,0],"n":[0,0,-1],"size":[1,1],"rad":[0,0,0]},
+{"pos":[0,0,500],"x":[1,0,0],"y":[0,1,0],"n":[0,0,-1],"size":[1,1],"rad":[0,0,0]}],
+"grid":16,"low":[-0.77366,-0.27608,-0.13838],"step":[0.00044243,0.00030557,7.0454e-05],
+"coef":["AAjcf3i5i1i5jhjCioiThyhifvgWfac8jlgoiai2jnkBj7j0jSiyiJhbg/gEfxeqgIh5iujykbklkukRj3jNichwg/gbftfiiYisj8k1lWlrlclHkgjti6iHhVgpf+fhhSj/k5l4mXmkmUlzlAkNjUichog2gNfklUlSm4nkoHn/nqm6mFlDj/jCiFhRggf2kjnSoQpHpWpPolnymtlkkejaibhigxgbp3rCscs5s8sUrWqEoqnOl1kijZiZhbgvv0yfzHzhy1xtwBuLsMqTofm1lZkCi/hx5A2x3y3R2S0nynwauLsBqCoMmllMj9im9g6R6m534f2j0Wx9vntUrQpXnqmNk2jx+v7M7V6Q4v2x0kyPv/t1rzp7oTmwldkR//6r6w5k4G2I0KyAv2t0r7qLojnLlzlS7O5c5C3+2f03y9xCvOtbruqIornTmHkf9L3q3e2i1Uzjx/wYujs0rPpwoUnRlwoIZ+0CyNwJvRvSt3rwr0rKqJpJo6mBpsG3",
+"LkPFOzPKPAPYPbPbO/PNN6OTNaNNNSE0PJO1PDPFPRPYPdPlPfPVOvOKOqOgOmQXOzO5O+PLPTPfPsPxP3PnPQOEOPN/OOLxO3O5PEPMPbPmP5QEQSQJQBOyOHO0OBSbOzO7PEPRPePxQDQdQqRAQfQTNcN+NuKPO6O+PKPXPqP+QcQ5RiR9SeR1RRNQRAN6O3PBPMPdPuQKQpRYSLTNUGUqTKP4HVUJPHPJPaPrQFQmRTSRTqViYMbefPgWbNAAPDPbPqQCQfRISATNU3XVazf9nLxR7r//PkPfP0QJQoROSBTGUhWeZFcmg5lupqr6PQPoP2QOQoRLR2SuT2VRXGZYcEfWh2kcPkPmP4QJQhQ9RfSKS9T8VHWfYDZaauaVPlPkP0QEQXQuRKRpSQS8TwUsVrW2XpX7PZPkPvP8QMQgQyRMRnSHSpTRT7UbU5UcPyPePqP1QFQPQkQ1RMRjR+SZS2TaTrUdLUPvPaPuPmQHP6QWQRQnQzRRRuRUSKML",
+"AA6o4Z5M4a326A3w4C5R4X3e5a4J4grU+G5h5l5Y5m5i5Z5j5t5X5m5x5c5f6D235W5Z5N5X5R5U5Q5X5K5S5K5I5Q5S5O566x5I5S5L5N5O5K5K5T5F5T5P5N5O5R5R5x4o4v4m4s4m4u4j4r4s4s4k4y4f473d6w3/4X4H4T4J4L4O4M4L4N4K4M4T4O3/2j3G2v2/222223262v2524232/2u3O1C3f1o1v1p1y1q1s1o1v1q1q1q1l1v120/5W2V232m2p2p2p2q2r2m2w2v2u2j3A0X4u2m2u2r2y2w2k2x2m212l2w2v2t282O4a3B3M3B3G3B3I3I3A3F3N3B3L3C3P2x5t3C3Z3K3b3P3V3J3W3M3M3R3T3O3o1p3C3z3c3l3c3h3d3j3V3h3l3h3Z3g3b464V3l3z3j3x3o3x3o323o3m3h333j391N8y3g363/3r4A3n3+3u323y4R3h4O24//Nx6u2L2f3i2E362E3Q2x340o4G0Z+PAu"]},
+yellow: {"name":"yellow",
+"w":160,"h":120,"coloured":1,"spread":0.075,"ink":[0.16,0.1,0],"tan":0.23077,"bake":[0.36,0.27],"mid":6.4,"shift":0.1,"pos":[0.0,-54.813,30.804],
+"right":[1.0,0.0,0.0],"up":[0.0,0.4109,0.91168],"fwd":[-0.0,0.91168,-0.4109],"world":[0,0,0],"sky":[0.27,0.27,0.27],
+"plastic":[1.0,0.65837,0.0],
+"around":[[0.54508,0.3219,0.093953],[0.63099,0.36831,0.094781],[0.63714,0.32415,0.014839],[0.54459,0.35185,0.14645],[0.2676,0.21831,0.17774],[1.0537,0.55073,0.015284]],
+"tint":[[1.0,0.53022,0.011471],[1.0,0.53871,0.023767],[1.0,0.471,0.0082427],[0,0,0]],
+"lights":[{"pos":[-25.0,1.0,40.0],"x":[-0.039968,-0.9992,9.033e-08],"y":[0.80142,-0.032057,0.59725],"n":[0.59677,-0.023871,-0.80206],"size":[22,22],"rad":[17.099,17.099,17.099]},
+{"pos":[30.0,10.0,16.0],"x":[-0.31623,0.94868,-1.5415e-07],"y":[-0.27558,-0.09186,0.95688],"n":[-0.90777,-0.30259,-0.29049],"size":[6,26],"rad":[9.182,9.182,9.182]},
+{"pos":[0,0,500],"x":[1,0,0],"y":[0,1,0],"n":[0,0,-1],"size":[1,1],"rad":[0,0,0]},
+{"pos":[0,0,500],"x":[1,0,0],"y":[0,1,0],"n":[0,0,-1],"size":[1,1],"rad":[0,0,0]}],
+"grid":16,"low":[-1.7272,-0.30193,-0.41946],"step":[0.00069098,0.00038334,0.00016927],
+"coef":["QjswqHsftgtiuvuNuQs8s7snq8rOqjp5uPqisstauQu5u1u2uKt2tIsdr9rKqvp5qHsLtKuavXvqv5vavBuTtesxsCrbq3qktks+uqvzwjw9wwwXvxu0uAtLsYrurAqmrnuwv8xNx0yNx4xTwXveuitlswr9rXq0vPwcyLzMz7zyzayhxlwYvOuNtQsarrrAvWy90J1S1n1h0uzuyhxKv/u0txs4sEsC003R4x5g5k403r2K0iy+xdwCu4tys7sM5V9H94+V9t8i6y47271CzPxowRvAt5tm9b/R/5/r+39a7s5u3x1x0FyXw9vturty9W///1/s+k9P7f5q3z2B0Vy1xcwQvAvc9z+g+s+E9L736c413N1r0LywxjwVvWu39C838u8Q7b6W5G3u2W1AzsyixXwavUvx4e7M6t6V5i4u3m2g1Z0OzLyFxIwJvXuz+m4j5G4Y4D3A2T1V0bzeyixnwwwIvIvIAA8D1i3f1f2Q1O0BzeyZxsw3wguewCrJ",
+"JsNKNONWNNNfNqNbNaNiMTMtL3LnLxD6NvM/NQNUNeNqNqN4NrNoNCMgM9MzM2OrM8NGNMNXNjNqN6N8OHN4NjMbMmMTMmJ6NLNENQNaNlN0OCOOOcOVONNDMbNEMTQjM/NINQNcNqN6ONOkOzPEOqOeLzMSMCItNENINWNhN0OGOiO9PjP+QbP1PWLiPFMVNLNNNYNmN5OQOxPXQLRER5SdQ/OGGCRjNXNVNlN2OLOtPTQQReTRVsYrcMdJYcAANHNmNyOHOlPIP+RDSoU1YCc0jbs712//NyNoN8OQOqPQP9Q9SQUDWcZidahjlPjzNNNzN7OUOqPKPyQkRnS3UhWeY3bddpfLNuNsN/OOOkO9PeQDQwRqSqT0VBWGXDWANhNtN6OJObOwPIPkQGQqRXSES8TtUbUeNlNrN2OCOQOiOyPJPgP7QXQ4RTRsSBRCNqNoNxN6OLOSOiOxPIPZPuP8QbQxRCRyJRN2NgN+NlOKOhOaOeOrO/PxPbPHPlLg",
+"AA+D3z6X5I485z574F6u4M5B5p4o6eeu//4h5X5B5G5P5F5E5a465W5N5M5M5M7Q1w5r5J5T5U5L5P5U5I5V5F5Q5H5W4/6n555F5K5K5H5Q5K5H5P5B5T5J5O5L5K5k5B5B5I495E4/4/5B5B5E4/4/5G47486P4i434442444147434z4242454z5A4s6A334k4Z4j4a4d4Z4h4b4d4g4a4k4X4t3k2G4Z394F4H4F4F4D4F4B4A4F4A4K336N4G4a4Z4a4X4c4W4a4Z4W4g4a4a4Y4X4v4P4d4Z4c4a4a4c4a4a4c4U4c4Y4h4U5h3Q4s4j4j4h4j4h4o4e4i4l4h4j4d4h5t4M4q4l4n4l4p4n4j4o4n4i4p4k4t4d5j4J4z4p4q4w4o4n4v4l4u4p4s4m4u4g692e5D4o4x4s4x4z4o404v4w4s4y4t40369E4T48434t4t4l4+4v4x4s484n5B3//aFD9T304k5P5K6J3p5b4t5h395r3q94Ud"]},
+blue: {"name":"blue",
+"w":160,"h":120,"coloured":1,"spread":0.075,"ink":[1,1,1],"tan":0.23077,"bake":[0.36,0.27],"mid":6.4,"shift":0.1,"pos":[0.0,-54.813,30.804],
+"right":[1.0,0.0,0.0],"up":[0.0,0.4109,0.91168],"fwd":[-0.0,0.91168,-0.4109],"world":[0,0,0],"sky":[0.36,0.36,0.36],
+"plastic":[0.004777,0.11444,0.55201],
+"around":[[0.13262,0.19037,0.43891],[0.13138,0.19581,0.4722],[0.024746,0.094751,0.40283],[0.20021,0.25332,0.47795],[0.23736,0.24563,0.28349],[0.03234,0.1643,0.72655]],
+"tint":[[0.030961,0.21556,1.0],[0.062976,0.24263,1.0],[0.030211,0.20201,1.0],[0,0,0]],
+"lights":[{"pos":[-26.0,-8.0,39.0],"x":[0.29409,-0.95578,-6.3491e-08],"y":[0.73385,0.2258,0.64069],"n":[0.61236,0.18842,-0.7678],"size":[22,22],"rad":[27.359,27.359,27.359]},
+{"pos":[30.0,10.0,16.0],"x":[-0.31623,0.94868,-1.5415e-07],"y":[-0.27558,-0.09186,0.95688],"n":[-0.90777,-0.30259,-0.29049],"size":[6,26],"rad":[23.873,23.873,23.873]},
+{"pos":[0,0,500],"x":[1,0,0],"y":[0,1,0],"n":[0,0,-1],"size":[1,1],"rad":[0,0,0]},
+{"pos":[0,0,500],"x":[1,0,0],"y":[0,1,0],"n":[0,0,-1],"size":[1,1],"rad":[0,0,0]}],
+"grid":16,"low":[-1.1325,-0.40265,-0.13637],"step":[0.00050461,0.00039286,6.4272e-05],
+"coef":["WznkmaoQojoko9ozogoHn7namkmSmxeooenFoTotpSpmpkpcpCoroJnpnPmqmRmInOn0onpap5qDqKpzpgo/obn4nUm1malmofokpkqPqrq6qvqfqApZoyoLnknCmjl8oXpgqXrFrfrnrdrCqbpypHobn0nMmxl0q8qnr2sas1sxser5rPqcpoo4oLnhm+mGrEsGtDtqt4twtRsnrxq4qBpMocnvnNmdulvHwLwnwmwIvWuVtQsIrEqCpLoYnvmizP001f1s1M0Ry9xfv9udtFryqtppo6nX4q4M414g3s2Z01zHxavvuNszrlqeppn37O6v666U5R3v2E0NybwrvHtqsarOqXoa777T7N6b5Q3w2E0Vymw+vcuBszrmqyo08+6s6w5x4u3O1u0Gyfw+viuOtCr8rGpM4y5z5F4b3S2I0qzPx4wfvQuBs9r6rLpH//3s4g3Y2p1L0Ny5xkwZvKuGtFsIrUqFAA46w6yewkxsvVuOuHs0sXrYqypuqnh9",
+"N9Q1QvQ+Q6RMRRRSQxQ8PzQCPSO/PTFaRBQwQ7Q/RKRTRXRfRZROQnQCQiQYQdSZQxQyQ5RERNRZRmRqRwRgRJP8QGP4QFNvQ1QzQ9RHRVRhRzR/SNSDR6QqQAQsP6UTQzQ1Q+RLRZRrR+SYSlS7SaSNPTP4PkMYQ3Q3RERRRkR5SWS1TeT7UbTyTMPIS7PkQ1Q7RHRXRqSFSlTUUIVLWEWpVHRzJHWnRCRDRURmSASiTQUPVpXlaRdmhZifdQAARBRWRlR+SbTFT9VLW5ZZc+iNpsz4/B//RgRZRvSFSkTLT/VFWjYibQewjZoNs5q4RPRiRySKSkTIT0UtV4XUZPbledhuk9lbRjRgRzSFSdS6TdUJU+WAXNYqaSb3dWcfRjRfRwSASUSrTIToUQU+V1WzX7ZJaKaNRaRdRqR3SHSbSwTJTmUIUtVYWGWrXOWXRrRcRoRzSDSOSiS0TLTiUAUbU/VjWFV6OQRLRERTRQRwRySISXSxTBTpT0T2S5S3",
+"TM4L546D5B4j6W4H5I5U5I3l682+71Nu/v6Y6X6K6c6X6N6b6c6Q6Z6j6P6d6l7b8N536L6N6H6J6I6L6F6G6F6B6I6K6E5p8j556M596E6I6C6D6J5/6J6H6F6E6U4Y9D5G5v5c5l5c5n5c5g5l5j5e5m5f5l4r8B425K485G4/4+5C5B485D4/5C4/5X2k4s3j3y3z3s3r3w3x3m3z3u3v333r3+2E3m2n2S2d2k2d2g2Z2j2Y2d2c2Z2i2h2r5i3T3r3e3f3e3g3f3g3d3k3k3h3g3n1r5Y3c3e3i3j3i3Z3k3c3l3Z3i3i3f3t224j3/3/3/39393/3/343+4C393+39393j6S304I3+4K4A4G3+4K4C3/4E4H3+4X2R4e4p4Y4f4Y4c4X4c4U4Y4h4a4b4a4d335v4D4Y4L4X4N4W4P4b4S4O4G4b4K4l2O//4+5b5a5L5Y5J5Y5N5O5S5s5F5m4q65AA1zyGylzjyozhyOy/zLzUw+0Bw15Dbp"]},
+green: {"name":"green",
+"w":160,"h":120,"coloured":1,"spread":0.075,"ink":[1,1,1],"tan":0.23077,"bake":[0.36,0.27],"mid":6.4,"shift":0.1,"pos":[0.0,-54.813,30.804],
+"right":[1.0,0.0,0.0],"up":[0.0,0.4109,0.91168],"fwd":[-0.0,0.91168,-0.4109],"world":[0,0,0],"sky":[0.36,0.36,0.36],
+"plastic":[0.0043914,0.25415,0.042311],
+"around":[[0.13028,0.24813,0.14814],[0.13108,0.26948,0.15211],[0.023532,0.17099,0.045798],[0.19994,0.31315,0.21715],[0.23734,0.25549,0.23989],[0.030184,0.3062,0.07235]],
+"tint":[[0.06975,1.0,0.21251],[0.13725,1.0,0.26949],[0.072612,1.0,0.21046],[0,0,0]],
+"lights":[{"pos":[-26.0,-9.0,39.0],"x":[0.32711,-0.94499,3.3349e-08],"y":[0.72216,0.24998,0.64497],"n":[0.60949,0.21098,-0.76421],"size":[22,22],"rad":[27.359,27.359,27.359]},
+{"pos":[30.0,10.0,16.0],"x":[-0.31623,0.94868,-1.5415e-07],"y":[-0.27558,-0.09186,0.95688],"n":[-0.90777,-0.30259,-0.29049],"size":[6,26],"rad":[18.364,18.364,18.364]},
+{"pos":[0,0,500],"x":[1,0,0],"y":[0,1,0],"n":[0,0,-1],"size":[1,1],"rad":[0,0,0]},
+{"pos":[0,0,500],"x":[1,0,0],"y":[0,1,0],"n":[0,0,-1],"size":[1,1],"rad":[0,0,0]}],
+"grid":16,"low":[-1.1544,-0.1397,-0.15205],"step":[0.00040242,0.00014857,5.2098e-05],
+"coef":["nivKunvRvWvgvkvlvcvVvFu7uhumuSwLvbvCvlv4wLwTwUwPwCvzvjvRvCuuuiuAvBvYvywLwawiwiwZwNv8vpvXvEu0uluSvqvxwSwpw4w+w7wwwfwLv3vhvOu6utuLv7wNwtxExRxVxQxCwuwYwBvqvVvBuyuRw/w2xexyx/x9xzxgxJwuwTv6vivMu6uXxbxkyFyZyhycyMx2xaw8wfwDvqvSvAufzGzKzwz9z9zszTyxyMxnxDwhwDvnvTuq2H2L2p2u2f1/1T0izuy7yLxfw5wWv8vN4q4L4l4a3+3R2b1f0jzpy1yExawzwXvb6W5t565j494I3L2L1L0QzXylx4xPwwv5636P6S505J4S3V2W1Y0dzny0yIxexBv68F6F6L5l494H3N2R1X0fzry8yRxrxKwe5Q5x5i5D4Z3o201+1J0Wzoy7yUxtxVv5//4e484S3z3E2U1m020Izdy1yPxzxHx+AA9q3X4h3O2w2E1O0dz5zTysybxGy9iy",
+"M7PgPPPcPbPlPmPpPRPWOeOrOCNzN+GnPjPSPcPhPqPxP2P7P2PsPIOoPCO7PBQkPLPWPbPkPsP2QAQFQJP7PnOhOtOgOtMsPWPWPfPoPzP/QNQXQkQaQUPMOoPOOiSXPUPYPhPsP4QIQYQuQ6RMQvQkOBOhOQLnPXPbPlPxQBQUQtRIRsSFShR+RcN3RNN/PZPdPpP2QHQfQ8RkSSTMT/UfTMQPIpU7PdPnP0QEQbQ5RiSaTpVWXuaqd/e4aKAAPsP0QEQZQ0RZSLTRUzXDaPfAlqvC4O//P3P7QMQhQ8RfSPTPUlWdY/cbg6mMrYtTP4QBQQQlQ9ReSHS8UCVeXWZ1c+g/k8nPP9QBQQQiQ4RSR0SeTTUWVrXUZbbseAdlQEQAQPQdQwRGRhSCSrTdUdVsXNY9adawP1P+QKQXQmQ5RORoSISuTdUVVZWYXWV5QdP6QHQRQfQtQ/RURtSKSwTaUNVEVmWmJ5QXP6QPQQQoQyRHRZR2SMSwTXTNT0M0",
+"gn8z3269445q5T5p5F595v5R59595x1d/l6W7T6u7D646+637A63676+68616/7q6k646s626w6y6v6z6v6y6w6v6y60656G8E6j6x6r6r6q6r6o6s6n6t6s6q6r61557a6M6X6R6W6S6R6Q6T6V6S6S6Z6Q6g5b7v5w6A54595157565553565455566A5h5R5H5C5H5A5G5B5B5D5C5G5C5L4/5V3V4s4M4T4P4Q4K4P4O4N4N4M4L4O4P4V3355414845474445444543484649425I3g5l434746434644464345424446445C4O6D5C5Q5J5M5J5J5J5J5J5M5L5M5K5R4z5z5S5R5Q5S5P5Q5R5Q5Q5O5P5R5P5d4H6Q5X5e5Z5b5Y5Z5Y5Z5V5d5Z5c5X5k476D5b5l5g5f5h5g5e5j5j5e5b5k5g5q4S//5I5q5h5s5l5k5s5g5j5j5v5i5m5e7WAA/S5l7G5v6j6P5o6n6Z655t7C5i+HVg"]},
+white: {"name":"white",
+"w":160,"h":120,"coloured":1,"spread":0.075,"ink":[0.1,0.1,0.11],"tan":0.23077,"bake":[0.36,0.27],"mid":6.4,"shift":0.1,"pos":[0.0,-54.813,30.804],
+"right":[1.0,0.0,0.0],"up":[0.0,0.4109,0.91168],"fwd":[-0.0,0.91168,-0.4109],"world":[0,0,0],"sky":[0.2,0.2,0.2],
+"plastic":[0.90466,0.87962,0.82279],
+"around":[[0.34447,0.32955,0.3002],[0.39666,0.37932,0.34505],[0.37819,0.35734,0.31743],[0.36589,0.35263,0.32603],[0.19434,0.19047,0.18293],[0.6276,0.59538,0.53148]],
+"tint":[[1.0,0.95025,0.85079],[1.0,0.95104,0.85414],[1.0,0.93836,0.82189],[0,0,0]],
+"lights":[{"pos":[-26.0,-9.0,39.0],"x":[0.32711,-0.94499,3.3349e-08],"y":[0.72216,0.24998,0.64497],"n":[0.60949,0.21098,-0.76421],"size":[22,22],"rad":[10.602,10.602,10.602]},
+{"pos":[30.0,10.0,16.0],"x":[-0.31623,0.94868,-1.5415e-07],"y":[-0.27558,-0.09186,0.95688],"n":[-0.90777,-0.30259,-0.29049],"size":[6,26],"rad":[5.5092,5.5092,5.5092]},
+{"pos":[0,0,500],"x":[1,0,0],"y":[0,1,0],"n":[0,0,-1],"size":[1,1],"rad":[0,0,0]},
+{"pos":[0,0,500],"x":[1,0,0],"y":[0,1,0],"n":[0,0,-1],"size":[1,1],"rad":[0,0,0]}],
+"grid":16,"low":[-0.26534,-0.19777,0.030771],"step":[0.00023684,0.00022005,3.2914e-05],
+"coef":["AAa5Y6bDcScCcZcEbQataNaOYSYTX1ZedEZmb6c1dqeTePeGdQcobraqZ1YxX8WwZCbJcadxe3fDfLeid/dGb8a+Z5ZAYIXrcDcHd6fUf+gagGfpe0dscibdaSZVYVXLaGeAfSgshPhuhTgkfeeVdJb2auZlYrX2fUfthzizjpjci9iCg1fed6cobUaHZKXjf2iaj2lGlWlUkbjOh3gLetdObyamZfZZmtnjplqKqYpboKmakeijgme0dQbxamY+vQxcynzJyLwpuUr2pGmhkChvfxd9cZbJ303y444P290lx7u2r5o0mMjjhZfcd5bs8/8R8h7y5o3L0Dw1tlqinrlJizg0e8d4/z9U9s8F6B3X0XxQuIrMocl2jrhffzeQ/U8u8h67482SzqwqtyrIogmIj+iDgSfW647C6S4x280uyGvotEqjoRmFkCiLgfe+//3I3k110eyGwPtzrtpjnaldjtiGg1eVHT8M0W1PyOyHvjtarmpMnwl1kRhxgMh0",
+"MLO4PAPCPDPMPYPLPBPLN5ORNxNdNbGnPWOvO/PEPMPZPaPnPcPXOzOUOrOkOlQcOhO3O7PGPSPaPqPtP3PoPROKOVODOTL1O1O0O/PJPUPkPyQAQLQGP9OzOMOyOFSFOoO4O/PMPaPqP+QUQlQ1QZQNNhODNsK1OyO4PFPRPjP2QRQuRURwSNRoRGNRQ4NoOxO9PHPXPoQBQgRIR6S1TrUNSxPzHsUBO6PGPUPlP8QdRFSCTSVFXgaieAfAaYAAO/PUPiP5QUQ6RtS0UYWpZ4eolVuv4B//PVPZPqP/QbRARuSvUBV1YObUfOjRm5mUPJPgPsQDQaQ6RjSVTYUpWTYRaodMfcgjPcPdPuP+QUQtRORzSiTaUZVkWwX1YsYUPKPePpP5QLQgQ4RVR1ScTHT2UrVdWHWRPWPaPlPyQAQSQjQ5RSRqSGSmTBTZTtTHPOPYPgPpP5QCQRQiQ1RJRdRuSKShSyTDOuPWPaPsPeP/QSQLQXQeQtRUQ/QxQ9Pr",
+"qyt80fxy0Cwxy5z4u32/u1yMyRyquR///Wzi0m0R0H0j0bz+1Hzm010e0j0V1bwwvo1G0S0p0r0a0a0y0M010I0g0H0oz8366Fza0a0M0H0e0Q0K0gz50o0O0b0O0ox/2azX0Fzrz5zvzuzvzvzzzwzj0IzRz5zt2CywzQzEzTy/zRzGzQzCzLzOy4zhzJyg1FxCxzx5xfx1xhx0xcx1xvxgx+xZyfuatHxIv6wPwYwOwQwJwbv7wKwKwPwSwVwY2qwdxlxWxRxaxTxUxbxMxmxbxQxWxYvzx3xixcxbxgxixfxoxbxhxMxgxpxWyXuKzzxpyEx2xuyDx2yGxmx6yExwx4x5xxzX1Dx9yLyJyPyKyOyEyWyFx8yPyUyPyHyGzQyNylyIypyLyUybyNyiyayUySyUymzfzgy3yqyyysy0y5yhy3yqywypy1yyypvj6pxEzOyjyPyUyGyryxyayeyxyPyXy/0EAA60zY0T361f4r0J1Q181a0t0/4Rxh5A"]}};
+// Bricks in all six colours, in the white room.
+ROOMS.multicolour = (function () { var r = {}; for (var k in ROOMS.white) r[k] = ROOMS.white[k]; r.name = 'multicolour'; r.plastics = ['black', 'red', 'yellow', 'blue', 'green', 'white'].map(function (c) { return ROOMS[c].plastic; }); return r; })();
+</script>
+<script>// Draws one frame with WebGL2: soft shadow (small), room, bricks, caption.
+function KlodserGL(canvas, shade, room, font) {
+  var gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: !!window.KEEP });
+  if (!gl) return null;
+  var head = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;\nuniform vec4 U[109];uniform sampler2D bg,vis;\n#define TEXB(uv) texture(bg,uv)\n#define TEXV(uv) texture(vis,uv)\n';
+  function prog(vs, fs) {
+    var p = gl.createProgram();
+    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (s) { var o = gl.createShader(s[0]); gl.shaderSource(o, s[1]); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); });
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+    gl.useProgram(p); ['bg', 'vis', 'atlas', 'raw'].forEach(function (n, i) { gl.uniform1i(gl.getUniformLocation(p, n), i); });
+    return { p: p, U: gl.getUniformLocation(p, 'U') };
+  }
+  var full = head + 'out vec2 uv;void main(){vec2 q=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=vec2(q.x,1.0-q.y);gl_Position=vec4(q*2.0-1.0,0.999999,1);}';
+  var shadow = prog(full.replace('1.0-q.y', 'q.y'), head + shade + 'in vec2 uv;out vec4 o;void main(){o=floorShadow(uv,gl_FragCoord.xy);}');
+  // the small shadow picture, smoothed over 6 x 6 of its pixels (so its middle sits half a pixel off)
+  var soften = prog(full, '#version 300 es\nprecision highp float;uniform sampler2D raw;out vec4 o;void main(){ivec2 p=ivec2(gl_FragCoord.xy),e=textureSize(raw,0)-1;o=vec4(0.0);for(int i=-3;i<3;i++)for(int j=-3;j<3;j++)o+=texelFetch(raw,clamp(p+ivec2(i,j),ivec2(0),e),0);o/=36.0;}');
+  // from screen position to position in the baked room
+  var back = prog(full, head.replace('#define TEXV(uv) texture(vis,uv)', '#define TEXV(uv) texture(vis,(uv)+0.5/vec2(textureSize(vis,0)))') + shade +
+    'in vec2 uv;out vec4 o;void main(){vec2 n=uv*2.0-1.0;n.x-=U[3].w;vec2 b=0.5+0.5*n*vec2(U[1].w,U[2].w)/U[5].xy;o=vec4(display(floorColour(b),gl_FragCoord.xy),1);}');
+  var brick = prog(head + 'layout(location=0)in vec3 a;layout(location=1)in vec3 b;centroid out vec3 wp,lp,ln;flat out int id;void main(){id=gl_InstanceID;vec4 A=U[32+3*id],B=U[33+3*id],C=U[34+3*id];vec3 q=a-vec3(A.w,B.w,C.w);wp=A.xyz*q.x+B.xyz*q.y+C.xyz*q.z;lp=a;ln=b;vec3 d=wp-U[0].xyz;float f=dot(d,U[3].xyz);gl_Position=vec4(dot(d,U[1].xyz)/U[1].w+U[3].w*f,dot(d,U[2].xyz)/U[2].w,f-20.0,f);}',
+    head + shade + 'centroid in vec3 wp,lp,ln;flat in int id;out vec4 o;void main(){o=vec4(display(brickColour(wp,lp,ln,id),gl_FragCoord.xy),1);}');
+  var text = prog('#version 300 es\nlayout(location=0)in vec4 a;layout(location=1)in float b;out vec2 uv;out float al;void main(){uv=a.zw;al=b;gl_Position=vec4(a.xy,0,1);}', '#version 300 es\nprecision highp float;uniform sampler2D atlas;uniform vec3 ink;in vec2 uv;in float al;out vec4 o;void main(){o=vec4(ink,texture(atlas,uv).a*al);}');
+  var ink = gl.getUniformLocation(text.p, 'ink');
+  function tex(unit, f) { var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); }); f(); return t; }
+  tex(0, function () {});
+  function enter(r) { gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, r.w, r.h, 0, gl.RGBA, gl.FLOAT, Klodser.grow(r)); } // the picture of an empty room
+  enter(room);
+  var VW = 256, VH = Math.round(VW * room.h / room.w), small = [1, 3].map(function (unit) {
+    var t = tex(unit, function () { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, VW, VH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); }), fb = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t: t, fb: fb };
+  }), vis = small[0], raw = small[1];
+  var m = Klodser.mesh(), va = gl.createVertexArray(); gl.bindVertexArray(va);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m.v), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(m.i), gl.STATIC_DRAW);
+  var tb = gl.createBuffer(), tv = gl.createVertexArray(); gl.bindVertexArray(tv); gl.bindBuffer(gl.ARRAY_BUFFER, tb);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, 16);
+  // every word and digit the caption uses, drawn once for the size of the window
+  var atlas = null, A = document.createElement('canvas'), at = tex(2, function () {});
+  function letters(scale) {
+    if (atlas && atlas.scale === scale) return;
+    atlas = { scale: scale, map: {} }; A.width = 2048; A.height = 1024; var X = 2, Y = 2, row = 0, c = A.getContext('2d'); c.fillStyle = '#fff';
+    Klodser.words.forEach(function (g) {
+      var px = g[1] * scale; c.font = '500 ' + px + 'px ' + font + ', system-ui, sans-serif'; var w = c.measureText(g[0]).width, W = Math.ceil(w) + 4, H = Math.ceil(px * 1.35);
+      if (X + W > 2046) { X = 2; Y += row + 2; row = 0; } c.fillText(g[0], X + 2, Y + Math.round(px)); atlas.map[g[0] + g[1]] = { x: X, y: Y, w: W, h: H, adv: w, base: Math.round(px) }; X += W + 2; row = Math.max(row, H);
+    });
+    gl.activeTexture(gl.TEXTURE2); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, A);
+  }
+  gl.enable(gl.CULL_FACE); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  function draw(f) {
+    var W = canvas.width, H = canvas.height, u = new Float32Array(f.U);
+    gl.bindVertexArray(va); gl.disable(gl.BLEND);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, raw.fb); gl.viewport(0, 0, VW, VH); gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(shadow.p); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null); gl.uniform4fv(shadow.U, u); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, vis.fb); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, raw.t); gl.useProgram(soften.p); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, vis.t);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(brick.p); gl.uniform4fv(brick.U, u); if (f.n) gl.drawElementsInstanced(gl.TRIANGLES, m.i.length, gl.UNSIGNED_SHORT, 0, f.n);
+    gl.useProgram(back.p); gl.uniform4fv(back.U, u); gl.depthFunc(gl.LEQUAL); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthFunc(gl.LESS);
+    var s = Math.max(W / 1920, Math.min(W / 470, H / 1000)); s = Math.round(s * 100) / 100; letters(s); if (!f.caption.length) return; var q = [];
+    f.caption.forEach(function (g) { var k = atlas.map[g.s + g.size], x = g.x * s - 2, y = g.y * s; if (g.tab) x += ((g.s === ',' ? .29 : .6) * g.size * s - k.adv) / 2; var x0 = x / W * 2 - 1, x1 = (x + k.w) / W * 2 - 1, y1 = (y + k.base) / H * 2 - 1, y0 = (y + k.base - k.h) / H * 2 - 1, a = k.x / 2048, b = (k.x + k.w) / 2048, c = k.y / 1024, d = (k.y + k.h) / 1024;
+      q.push(x0, y0, a, d, g.a, x1, y0, b, d, g.a, x1, y1, b, c, g.a, x0, y0, a, d, g.a, x1, y1, b, c, g.a, x0, y1, a, c, g.a); });
+    gl.bindVertexArray(tv); gl.bindBuffer(gl.ARRAY_BUFFER, tb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(q), gl.DYNAMIC_DRAW); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.useProgram(text.p); gl.uniform3fv(ink, f.ink); gl.drawArrays(gl.TRIANGLES, 0, q.length / 5);
+  }
+  draw.enter = enter; return draw;
+}
+</script>
+<script type="text/plain" id="shade">// Shared by the web page (GLSL) and the Mac screensaver (Metal). U is one flat list of vec4,
+// filled by core.js. Lengths are in stud pitches (8 mm), z is up.
+#define CAM U[0].xyz
+#define NB int(U[4].z)
+#define COLOURED (U[86].x > 0.5)         // black bricks are nearly all reflection; coloured ones need proper shade
+#define DIM U[4].w
+#define BX 1.9875
+#define BY 0.9875
+#define BZ 0.6
+#define EDGE 0.0125                      // how far a corner is rounded: 0.1 mm
+#define PLASTIC(id) U[93 + (id)].xyz     // the colour of a brick
+#define SR 0.3
+#define STOP 0.8125
+#define SPREAD U[86].y                   // width of a reflection: 0.10 for plastic of roughness 0.25,
+#define CORE 0.74                        // the share of light in that core,
+#define TAIL 0.18                        // the share in the wide faint skirt around it,
+#define MATTE 0.34
+#define SKIRT 0.62                        // and the width of the skirt
+#define SHADE 0.45                       // softness of the shadows bricks cast on each other
+
+float inside(float x) { x = clamp(0.5 - 0.5 * x, 0.0, 1.0); return x * x * (3.0 - 2.0 * x); } // 1 well below -1, 0 above 1
+float pool(vec2 q, vec2 s) {             // brightness of a softbox at q (0 is its middle, 0.5 its edge), blurred by s
+    vec2 v = 0.0333 + s * s;
+    return 0.16 / sqrt(v.x * v.y) * exp(-0.5 * dot(q * q, 1.0 / v));
+}
+vec3 lightsSeen(vec3 p, vec3 r, float k) { // the four softboxes along r, seen through a lobe of width k
+    vec4 m = U[81];                     // the reflected lights follow the build as it turns, so it stays lit as it is at its best angle
+    p.xy -= m.zw;
+    p.xy = vec2(m.x * p.x + m.y * p.y, m.x * p.y - m.y * p.x) + m.zw;
+    r.xy = vec2(m.x * r.x + m.y * r.y, m.x * r.y - m.y * r.x);
+    vec3 c = vec3(0.0);
+    for (int i = 0; i < 4; i++) {
+        vec4 a = U[8 + 4 * i], b = U[9 + 4 * i], d = U[10 + 4 * i];
+        vec3 n = U[11 + 4 * i].xyz;
+        float dn = dot(r, n);
+        dn = min(dn, -0.12);
+        float t = dot(a.xyz - p, n) / dn;
+        if (t < 0.0) continue;
+        vec3 q = p + r * t - a.xyz;
+        vec2 z = vec2(a.w, b.w), u = vec2(dot(q, b.xyz), dot(q, d.xyz)) / z;
+        c += U[24 + i].xyz * ((COLOURED ? 0.85 : CORE) * pool(u, k * t / (sqrt(-dn) * z)) + (COLOURED ? 0.07 : TAIL) * pool(u, SKIRT * t / z));
+    }
+    return c;
+}
+vec3 lightsOn(vec3 p, vec3 n) {          // matte light arriving at p, before the plastic's own colour
+    vec3 c = vec3(0.0);
+    for (int i = 0; i < 4; i++) {
+        vec4 a = U[8 + 4 * i], b = U[9 + 4 * i];
+        vec3 l = a.xyz - p;
+        float d2 = dot(l, l), d = sqrt(d2), w = 0.3 * sqrt(a.w * b.w) / d;
+        l /= d;
+        float cn = clamp((dot(n, l) + w) / (1.0 + w), 0.0, 1.0);
+        c += U[24 + i].xyz * (a.w * b.w * max(-dot(l, U[11 + 4 * i].xyz), 0.0) / d2 * cn * mix(1.0, cn, 0.5) * MATTE);
+    }
+    return c;
+}
+vec2 bakeUV(vec3 q) {                    // where a point of the room sits in the baked picture of the room
+    vec3 d = q - CAM;
+    float f = max(dot(d, U[3].xyz), 1.0);
+    return vec2(0.5 + 0.5 * dot(d, U[1].xyz) / (f * U[5].x), 0.5 - 0.5 * dot(d, U[2].xyz) / (f * U[5].y));
+}
+vec3 roomFrom(vec4 b, vec4 v) {
+    return U[28].xyz * (b.x * v.x) + U[29].xyz * (b.y * v.y) + U[30].xyz * (b.z * v.z) + U[31].xyz * (b.w * v.w) + U[6].xyz;
+}
+vec3 roomSeen(vec3 p, vec3 r) {
+    if (r.z > -0.01) return r.y > 0.0 ? roomFrom(TEXB(bakeUV(p + r * 110.0)), vec4(1.0)) : U[7].xyz;
+    vec3 q = p - r * (p.z / r.z);
+    return roomFrom(TEXB(bakeUV(q)), vec4(0.85));
+}
+float fresnel(float c) {                 // plastic, index 1.53
+    c = clamp(c, 0.0, 1.0);
+    float g = sqrt(2.3409 - 1.0 + c * c), a = (g - c) / (g + c), b = (c * (g + c) - 1.0) / (c * (g - c) + 1.0);
+    return 0.5 * a * a * (1.0 + b * b);
+}
+float sdBox(vec3 p) {
+    vec3 q = abs(p) - vec3(BX, BY, BZ);
+    return length(max(q, vec3(0.0))) + min(max(q.x, max(q.y, q.z)), 0.0);
+}
+vec3 atRest(vec3 p, int j) { vec4 a = U[82 + j / 4]; p.z -= a[j - 4 * (j / 4)]; return p; } // where p will be once brick j has landed
+float near_(int j) { vec4 a = U[82 + j / 4]; return 1.0 - smoothstep(5.0, 11.0, a[j - 4 * (j / 4)]); } // 0 for a brick still high up
+float nearTo(int j, int k) { vec4 a = U[82 + j / 4], b = U[82 + k / 4]; return 1.0 - smoothstep(5.0, 11.0, a[j - 4 * (j / 4)] - b[k - 4 * (k / 4)]); } // 0 for a brick high above brick k
+vec3 toWorld(int j, vec3 n) { return U[32 + 3 * j].xyz * n.x + U[33 + 3 * j].xyz * n.y + U[34 + 3 * j].xyz * n.z; }
+
+float clearWay(vec3 p, vec3 r, float k, int self) { // how much gets through along r, judged at the closest pass of each brick
+    float o = 1.0;
+    for (int j = 0; j < NB; j++) {
+        if (j == self) continue;
+        vec4 A = U[32 + 3 * j], B = U[33 + 3 * j], C = U[34 + 3 * j];
+        vec3 q = vec3(dot(A.xyz, p) + A.w, dot(B.xyz, p) + B.w, dot(C.xyz, p) + C.w);
+        vec3 d = vec3(dot(A.xyz, r), dot(B.xyz, r), dot(C.xyz, r));
+        if (COLOURED && dot(q, q) < 6.0) o *= mix(1.0, smoothstep(-0.005, 0.02, sdBox(q) + 0.05 * smoothstep(BZ - 0.06, BZ, q.z)), nearTo(j, self)); // squeezed against the neighbour, except at its open top edge
+        float t = -dot(q, d);
+        float w = 2.6 + k * t;
+        if (t < 0.1 || dot(q, q) - t * t > w * w) continue;
+        float m = min(sdBox(q + d * t), sdBox(q + d * t * 0.6));
+        o *= mix(1.0, smoothstep(-1.0, 1.0, m / (k * t + 0.15)), smoothstep(0.1, 0.7, t) * nearTo(j, self));
+    }
+    return o;
+}
+float openness(vec3 p, vec3 n, int self) {         // how much of the light around p gets past the neighbours
+    vec3 h = COLOURED ? vec3(0.45, 1.1, 2.4) : vec3(0.45, 0.9, 1.35), m = h;
+    for (int j = 0; j < NB; j++) {
+        if (j == self) continue;
+        vec4 A = U[32 + 3 * j], B = U[33 + 3 * j], C = U[34 + 3 * j];
+        vec3 q = vec3(dot(A.xyz, p) + A.w, dot(B.xyz, p) + B.w, dot(C.xyz, p) + C.w), d = vec3(dot(A.xyz, n), dot(B.xyz, n), dot(C.xyz, n));
+        if (dot(q, q) > 24.0) continue;
+        m = min(m, vec3(sdBox(q + d * h.x), sdBox(q + d * h.y), sdBox(q + d * h.z)));
+    }
+    return clamp(1.0 - 0.33 * dot(1.0 - max(m, vec3(0.0)) / h, vec3(1.0)), 0.0, 1.0);
+}
+vec3 around(vec3 n) {                    // light arriving from the room itself, from its six sides
+    vec3 q = n * n;
+    return U[n.x > 0.0 ? 87 : 88].xyz * q.x + U[n.y > 0.0 ? 89 : 90].xyz * q.y + U[n.z > 0.0 ? 91 : 92].xyz * q.z;
+}
+float studShade(vec2 a, vec3 d, float k) { // the eight studs shading the top they stand on, towards a light at d in the brick's own directions
+    if (d.z < 0.02) return 1.0;
+    vec2 g = d.xy * ((STOP - BZ) / d.z), c0 = clamp(floor(a + 0.5 * g) + 0.5, vec2(-1.5, -0.5), vec2(1.5, 0.5));
+    float o = 1.0, gg = dot(g, g) + 1e-6, len = (STOP - BZ) / d.z;
+    for (int s = 0; s < 9; s++) {        // only the nearest ones can matter
+        vec2 c = c0 + vec2(float(s / 3) - 1.0, float(s - 3 * (s / 3)) - 1.0);
+        if (abs(c.x) > 1.6 || abs(c.y) > 0.6) continue;
+        float f = clamp(dot(c - a, g) / gg, 0.0, 1.0);
+        o *= 1.0 - inside((length(c - a - g * f) - SR) / (0.5 * k * len * max(f, 0.15) + 0.012));
+    }
+    return o;
+}
+vec3 lit(vec3 p, vec3 n, int id, vec3 q) {       // light that sinks into the plastic at p and comes back out as its own colour
+    if (!COLOURED) return PLASTIC(id) * lightsOn(p, n) * openness(p, n, id);
+    vec3 c = vec3(0.0), al = PLASTIC(id);
+    bool top = abs(q.z - BZ) < 0.004;
+    for (int i = 0; i < 2; i++) {
+        vec4 a = U[8 + 4 * i], b = U[9 + 4 * i];
+        vec3 l = a.xyz - p;
+        float d2 = dot(l, l), d = sqrt(d2), w = 0.3 * sqrt(a.w * b.w) / d;
+        l /= d;
+        float cn = dot(n, l);
+        if (cn < -w) continue;
+        if (cn < w) cn = (cn + w) * (cn + w) / (4.0 * w); // part of the lamp is below the horizon
+        float k = SHADE * sqrt(a.w * b.w) / d, o = clearWay(p + n * 0.03, l, k, id);
+        if (top) o *= studShade(q.xy, vec3(dot(U[32 + 3 * id].xyz, l), dot(U[33 + 3 * id].xyz, l), dot(U[34 + 3 * id].xyz, l)), k * 2.0);
+        c += U[24 + i].xyz * (a.w * b.w * max(-dot(l, U[11 + 4 * i].xyz), 0.0) / d2 * cn * 0.3183 * o);
+    }
+    float o = openness(p, n, id);
+    if (q.z > BZ + 0.002) o = max(o, openness(p, normalize(n + toWorld(id, vec3(0.0, 0.0, 1.0))), id)); // a stud can also look up, past the flat top beside it
+    // in the gaps between bricks, light has already picked up their colour
+    vec3 m = max(vec3(o), ((o * (2.0404 * al - 0.3324) - 4.7951 * al + 0.6417) * o + 2.7552 * al + 0.6903) * o);
+    return al * (c + around(n) * m + al * c * ((1.0 - o) * o * 0.8));
+}
+vec3 hitColour(vec3 p, vec3 r, vec3 n, float k, int id) { // what a reflected brick looks like
+    if (COLOURED) return PLASTIC(id) * (0.7 * lightsOn(p, n) + around(n)); // seen as a faint reflection only, so plain shading will do
+    vec3 r2 = reflect(r, n);
+    float c = max(dot(-r, n), 0.0), o = clearWay(p + n * 0.02, r2, k + SPREAD, id);
+    return fresnel(c) * o * (lightsSeen(atRest(p, id), r2, k + SPREAD) + 0.8 * roomSeen(p, r2)) + (0.3 + 0.7 * o) * PLASTIC(id) * lightsOn(p, n);
+}
+// Everything seen along r from p on brick `self`, through a lobe that widens by k per unit of distance.
+// Edges are softened by the width of the lobe where it meets them, so nothing needs sampling and nothing flickers.
+vec3 trace(vec3 p, vec3 r, float k, int self, float lz) {
+    vec3 c1 = vec3(0.0), c2 = vec3(0.0), c3 = vec3(0.0); // the three nearest bricks along the ray
+    vec4 rest = vec4(0.0, 0.0, 0.0, 1.0); // and all behind them together: colour, and how much gets past
+    float a1 = 0.0, a2 = 0.0, a3 = 0.0, t1 = 1e6, t2 = 1e6, t3 = 1e6;
+    for (int j = 0; j < NB; j++) {
+        vec4 A = U[32 + 3 * j], B = U[33 + 3 * j], C = U[34 + 3 * j];
+        vec3 o = vec3(dot(A.xyz, p) + A.w, dot(B.xyz, p) + B.w, dot(C.xyz, p) + C.w);
+        vec3 d = vec3(dot(A.xyz, r), dot(B.xyz, r), dot(C.xyz, r));
+        float tc = -dot(o, d), rad = 2.36 + 1.2 * k * max(tc, 0.0);
+        if (tc < -2.4 || dot(o, o) - tc * tc > rad * rad) continue;
+        d += vec3(1e-5);
+        vec3 inv = 1.0 / d, sg = sign(d), at0 = p, at1 = p, wb = vec3(0.0), side = vec3(0.0); vec2 ws = vec2(0.0); // what the ray meets: up to three faces of the box, the side and top of a stud
+        float cov = 0.0, th = max(tc, 0.0), m0 = k * (max(tc, 0.0) + 2.3) + 0.02;
+        vec3 e0 = -(o + sg * (vec3(BX, BY, STOP) + m0)) * inv, x0 = (sg * (vec3(BX, BY, STOP) + m0) - o) * inv;
+        float near = max(max(e0.x, max(e0.y, e0.z)), 0.0);
+        if (near >= min(x0.x, min(x0.y, x0.z)) || (a1 > 0.98 && near > t1)) continue;
+        // the box: distance along a ray to a convex shape has a single lowest point, so halve towards it
+        if (j != self) {
+            if (sdBox(o + d * 0.02) < sdBox(o)) {
+                float lo = 0.0, hi = max(tc, 0.0) + 2.6;
+                for (int s = 0; s < 8; s++) {
+                    float m = 0.5 * (lo + hi);
+                    if (sdBox(o + d * (m + 0.004)) < sdBox(o + d * m)) lo = m; else hi = m;
+                }
+                float tb = 0.5 * (lo + hi);
+                cov = inside(sdBox(o + d * tb) / (k * tb + 0.004));
+                if (cov > 0.004) {
+                    vec3 h = vec3(BX, BY, BZ), e = -(o + sg * h) * inv, x = (sg * h - o) * inv;
+                    float tn = max(e.x, max(e.y, e.z)), tf = min(x.x, min(x.y, x.z));
+                    th = tn < tf ? max(tn, 0.0) : tb;
+                    at0 = p + r * th;
+                    // which face is met first; near a corner two faces share the lobe
+                    wb = clamp(1.0 + (e - tn) / (1.5 * k * th + 0.01), 0.0, 1.0);
+                    wb /= wb.x + wb.y + wb.z;
+                }
+            }
+        } else if (lz > BZ + 0.0005 && d.z < 0.0) {     // a stud reflecting the top it stands on
+            th = (BZ - o.z) * inv.z;
+            vec2 q = abs(o.xy + d.xy * th) - vec2(BX, BY);
+            cov = inside(max(q.x, q.y) / (k * th + 0.004));
+            at0 = p + r * th; wb.z = 1.0;
+        }
+        // the studs: the stretch of the ray between their foot and top, against eight upright cylinders
+        float u0 = (BZ - o.z) * inv.z, u1 = (STOP - o.z) * inv.z;
+        float s0 = max(min(u0, u1), max(tc - 2.5, 0.0)), s1 = min(max(u0, u1), max(tc, 0.0) + 2.5);
+        vec3 e1 = -(o + sg * (vec3(1.8, 0.8, 1.0) + m0)) * inv, x1 = (sg * (vec3(1.8, 0.8, 1.0) + m0) - o) * inv;
+        if (s1 > s0 + 0.01 && max(max(e1.x, e1.y), s0) < min(min(x1.x, x1.y), s1)) {
+            vec2 a = o.xy + d.xy * s0, g = d.xy * (s1 - s0);
+            float gg = dot(g, g) + 1e-6, cs = 0.0, ct = 0.0, ts = s0; vec2 ns = vec2(1.0, 0.0);
+            for (int s = 0; s < 8; s++) {
+                vec2 c = vec2(float(s / 2) - 1.5, float(s - 2 * (s / 2)) - 0.5) - a;
+                float f = clamp(dot(c, g) / gg, 0.0, 1.0), t = mix(s0, s1, f), m = k * t + 0.006;
+                if (t < 0.02 || (d.z > 0.0 && u0 > 0.0 && dot(c, c) < SR * SR)) continue; // inside its foot: the box is in the way
+                vec2 e = g * f - c;
+                float l = length(e), v = inside((l - SR) / m);
+                if (v > cs) {
+                    cs = v;
+                    float in_ = sqrt(max(SR * SR - l * l, 0.0) / gg);
+                    f = max(f - in_, 0.0); ts = mix(s0, s1, f); ns = normalize(g * f - c + vec2(1e-5, 0.0));
+                }
+                if (d.z < 0.0 && u1 >= s0) ct = max(ct, inside((length(c) - SR) / (k * s0 + 0.006)));
+            }
+            if (cs > 0.004) {
+                float w = clamp(ct / cs, 0.0, 1.0), al = cs + cov - cs * cov;
+                // coming from above the studs are in front of the box, from below they are behind it
+                wb *= cov * (d.z < 0.0 ? 1.0 - cs : 1.0) / al;
+                ws = vec2(1.0 - w, w) * cs * (d.z < 0.0 ? 1.0 : 1.0 - cov) / al;
+                at1 = p + r * ts; side = vec3(ns, 0.0);
+                th = cov > 0.5 ? min(th, ts) : ts; cov = al;
+            }
+        }
+        if (cov < 0.004) continue;
+        vec3 col = vec3(0.0);
+        for (int h = 0; h < 5; h++) {
+            float w = h == 0 ? wb.x : h == 1 ? wb.y : h == 2 ? wb.z : h == 3 ? ws.x : ws.y;
+            if (w < 0.03) continue;
+            vec3 n = h == 0 ? vec3(-sg.x, 0.0, 0.0) : h == 1 ? vec3(0.0, -sg.y, 0.0) : h == 2 ? vec3(0.0, 0.0, -sg.z) : h == 3 ? side : vec3(0.0, 0.0, 1.0);
+            col += w * hitColour(h < 3 ? at0 : at1, r, toWorld(j, n), k, j);
+        }
+        vec4 back = th < t3 ? vec4(c3, a3) : vec4(col, cov);
+        rest = vec4(mix(rest.xyz, back.xyz, back.w), rest.w * (1.0 - back.w));
+        if (th < t2) { c3 = c2; a3 = a2; t3 = t2; } else if (th < t3) { c3 = col; a3 = cov; t3 = th; }
+        if (th < t1) { c2 = c1; a2 = a1; t2 = t1; c1 = col; a1 = cov; t1 = th; }
+        else if (th < t2) { c2 = col; a2 = cov; t2 = th; }
+    }
+    vec3 bg = vec3(0.0);
+    if ((1.0 - a1) * (1.0 - a2) * (1.0 - a3) * rest.w > 0.01) bg = lightsSeen(atRest(p, self), r, k) + roomSeen(p, r);
+    return mix(mix(mix(rest.xyz + bg * rest.w, c3, a3), c2, a2), c1, a1);
+}
+vec3 neutral(vec3 c) {                   // Khronos PBR Neutral tone mapping
+    float x = min(c.r, min(c.g, c.b)), o = x < 0.08 ? x - 6.25 * x * x : 0.04;
+    c -= o;
+    float pk = max(c.r, max(c.g, c.b));
+    if (pk < 0.76) return c;
+    float np = 1.0 - 0.24 * 0.24 / (pk + 0.24 - 0.76);
+    c *= np / pk;
+    float g = 1.0 - 1.0 / (0.15 * (pk - np) + 1.0);
+    return mix(c, vec3(np), g);
+}
+vec3 display(vec3 c, vec2 px) {          // to screen values, with a touch of noise so dark gradients do not band
+    c = neutral(max(c, vec3(0.0)));
+    c = mix(12.92 * c, 1.055 * pow(max(c, vec3(1e-6)), vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c));
+    vec3 q = fract(vec3(px.x, px.y, px.x) * 0.1031 + U[5].z); q += dot(q, q.yzx + 33.33);
+    float a = fract((q.x + q.y) * q.z), b = fract((q.y + q.z) * q.x + 0.37);
+    return c * DIM + (a + b - 1.0) / 255.0;
+}
+vec3 brickColour(vec3 p, vec3 q, vec3 m, int id) { // p in the room, q and its normal m on the brick itself
+    if (abs(m.z) < 0.5 && abs(q.x) < 1.9 && abs(q.y) < 0.9) q.z = max(q.z, BZ + 0.001); // the foot of a stud belongs to the stud, not to the top of the box
+    vec3 v = CAM - p, n = normalize(toWorld(id, m)), side = vec3(0.0);
+    float px = -2.0 * dot(v, U[3].xyz) * U[2].w / U[4].y, bend = 0.0, near = 9.0; // px: size of one pixel here, near: distance to the closest edge
+    v = normalize(v);
+    if (q.z > BZ + 0.0005) {             // a stud, its only outer edge is round the top
+        vec2 a = q.xy - floor(q.xy) - 0.5;
+        float r = length(a);
+        vec3 out_ = vec3(a / max(r, 1e-4), 0.0);
+        if (m.z > 0.5) { side = out_; near = SR - r; }
+        else {
+            side = vec3(0.0, 0.0, 1.0); near = STOP - q.z;
+            bend = px / (SR * (COLOURED ? max(dot(n, v), 0.12) : 1.0)); bend *= 0.5 * bend; // wider where the surface curves inside a pixel
+        }
+    } else {
+        vec3 d = vec3(BX, BY, BZ) - abs(q) + 9.0 * abs(m);
+        side = d.x < min(d.y, d.z) ? vec3(sign(q.x), 0.0, 0.0) : d.y < d.z ? vec3(0.0, sign(q.y), 0.0) : vec3(0.0, 0.0, sign(q.z));
+        near = min(d.x, min(d.y, d.z));
+    }
+    // The corners are sharp. Real ones are rounded by a tenth of a millimetre, thinner than a pixel, so all they add is a hair of light.
+    vec3 two = toWorld(id, side);
+    float along = dot(two, v), band = px / sqrt(max(1.0 - along * along, 0.01)), edge = 0.0;
+    if (near < band) edge = min(1.0, EDGE * 1.4 / px) * (1.0 - max(near, 0.0) / band) * smoothstep(0.0, 0.25, along);
+    float c0 = max(dot(n, v), 0.001);
+    vec3 col = fresnel(max(c0, 0.02)) * trace(p + n * 0.002, reflect(-v, n), sqrt(SPREAD * SPREAD + bend), id, q.z), sunk = lit(p, n, id, q);
+    if (edge > 0.02) {
+        vec3 c = vec3(0.0); float sum = 0.0;
+        for (int i = 0; i < 5; i++) {
+            float a = 0.15708 + 0.31416 * float(i);
+            vec3 e = n * cos(a) + two * sin(a);
+            float w = max(dot(e, v), 0.001); sum += w;
+            c += w * fresnel(max(w, 0.02)) * trace(p + e * 0.002, reflect(-v, e), sqrt(SPREAD * SPREAD + 0.008), id, q.z);
+        }
+        col = mix(col, c / sum, edge);
+        if (COLOURED) sunk = mix(sunk, 0.5 * (sunk + lit(p, two, id, q)), edge);
+    }
+    return col + sunk * (COLOURED ? 1.0 - fresnel(max(c0, 0.05)) : 1.0);
+}
+vec3 floorColour(vec2 uv) { return roomFrom(TEXB(uv), TEXV(uv)); }
+
+// Share of each light that reaches a point of the floor, for the soft shadow under the build.
+vec4 floorShadow(vec2 uv, vec2 px) {
+    vec3 d = U[3].xyz + U[1].xyz * ((uv.x * 2.0 - 1.0) * U[5].x) + U[2].xyz * ((1.0 - uv.y * 2.0) * U[5].y);
+    if (d.z > -0.05) return vec4(1.0);
+    vec3 p = CAM - d * (CAM.z / d.z);
+    if (p.y > 50.0) return vec4(1.0);
+    vec4 res = vec4(1.0);
+    float j0 = fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715))));
+    for (int i = 0; i < 4; i++) {
+        vec4 a = U[8 + 4 * i], b = U[9 + 4 * i]; vec3 e = U[10 + 4 * i].xyz;
+        if (COLOURED && i == 3) break;
+        bool sky = COLOURED && i == 2;
+        int count = i == 0 ? 28 : sky ? 36 : COLOURED ? 24 : 14; float blocked = 0.0;
+        for (int s = 0; s < count; s++) {
+            vec4 x = fract(vec4(0.8566749, 0.7338919, 0.6287067, 0.5385973) * float(s) + j0 + vec4(0.0, 0.31, 0.57, 0.83));
+            vec3 l = a.xyz + b.xyz * (a.w * 0.5 * (x.x + x.y - 1.0)) + e * (b.w * 0.5 * (x.z + x.w - 1.0));
+            vec3 r = sky ? vec3(sqrt(x.x) * cos(6.2832 * x.z), sqrt(x.x) * sin(6.2832 * x.z), sqrt(1.0 - x.x)) : normalize(l - p);
+            float shade = 0.0;
+            for (int j = 0; j < NB; j++) {
+                vec4 A = U[32 + 3 * j], B = U[33 + 3 * j], C = U[34 + 3 * j];
+                vec3 o = vec3(dot(A.xyz, p) + A.w, dot(B.xyz, p) + B.w, dot(C.xyz, p) + C.w);
+                vec3 q = vec3(dot(A.xyz, r), dot(B.xyz, r), dot(C.xyz, r));
+                float tc = -dot(o, q);
+                if (dot(o, o) - tc * tc > 5.6) continue;
+                vec3 inv = 1.0 / (q + vec3(1e-5)), h = vec3(BX, BY, BZ + 0.06);
+                vec3 y = -(o + sign(q) * h) * inv, z = (sign(q) * h - o) * inv;
+                if (max(y.x, max(y.y, y.z)) < min(z.x, min(z.y, z.z))) shade = max(shade, near_(j));
+            }
+            blocked += shade;
+        }
+        float open = 1.0 - blocked / float(count);
+        if (i == 0) res.x = open; else if (i == 1) res.y = open; else if (i == 2) res.z = open; else res.w = open;
+    }
+    return res;
+}
+</script>
+<script>
+(function () {
+  var NAMES = { black: ['Black', '#17191c'], red: ['Red', '#d0121b'], yellow: ['Yellow', '#ffd400'], blue: ['Blue', '#0f5fc4'], green: ['Green', '#0e8a3a'], white: ['White', '#f4f1ea'], multicolour: ['Multicolour', 'conic-gradient(#d0121b 0 20%,#ffd400 0 40%,#0e8a3a 0 60%,#0f5fc4 0 80%,#f4f1ea 0)'] };
+  var c = document.getElementById('c'), b = document.getElementById('b'), bar = document.getElementById('bar'), list = document.getElementById('colours'), body = document.body, draw = null;
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches, scale = 1, last = 0, slow = 0, frames = 0, before = 0, settled = false, idle = 0, change = 0;
+  function memory(k, v) { try { if (v === undefined) return localStorage.getItem('klodser-' + k); localStorage.setItem('klodser-' + k, v); } catch (e) { return null; } }
+  var colour = NAMES[memory('colour')] ? memory('colour') : 'black', build = Math.max(0, parseInt(memory('build'), 10) || 0), shown = colour, age = still ? 9 : 0, time = build * Klodser.LENGTH + (still ? 37 : .8);
+  function start() {
+    shown = colour;
+    try { draw = KlodserGL(c, document.getElementById('shade').textContent, ROOMS[shown], 'Figtree'); } catch (e) { console.error(e); draw = null; }
+    if (!draw) { document.getElementById('no').hidden = false; c.hidden = true; }
+    bar.hidden = !draw;
+  }
+  function size() { // as sharp as the screen, but never more than 4K
+    var d = Math.min(devicePixelRatio || 1, 2), w = innerWidth * d, h = innerHeight * d, k = Math.min(1, Math.sqrt(8294400 / (w * h || 1))) * scale;
+    w = Math.max(2, Math.round(w * k)); h = Math.max(2, Math.round(h * k));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  }
+  function paint() { size(); draw(Klodser.frame(time, c.width, c.height, ROOMS[shown], { age: age })); }
+  function tick(now) {
+    if (still) return;
+    requestAnimationFrame(tick);
+    var d = now - last; if (d < 9.5 || !draw) return; // 60 pictures a second is plenty, also on a 120 Hz screen
+    last = now; if (d > 250) d = 16;
+    time += d / 1000; age += d / 1000;
+    var at = Math.floor(time / Klodser.LENGTH); if (at !== build) {
+      build = at; memory('build', at + 1);
+      if (at % 10 === 0 && scale < 1) { scale = Math.min(1, scale / .8); settled = false; before = frames = slow = 0; } // now and then, see if a sharper picture works again
+    }
+    if (++frames > 30 && !settled) { // softer picture before a jerky one, but only if that helps
+      slow += d;
+      if (frames === 90) {
+        slow /= 60;
+        if (before && slow > before * .9) { scale /= .8; settled = true; } else if (slow > 24 && scale > .5) { before = slow; scale *= .8; } else before = 0;
+        frames = 0; slow = 0;
+      }
+    }
+    paint();
+  }
+  function mark() { [].forEach.call(list.children, function (e) { var on = e.dataset.c === colour; e.setAttribute('aria-checked', on); e.tabIndex = on ? 0 : -1; }); }
+  function choose(n) {
+    if (n === colour) return;
+    colour = n; memory('colour', n); mark(); c.classList.remove('on'); clearTimeout(change);
+    change = setTimeout(function () { shown = colour; if (draw) { draw.enter(ROOMS[shown]); paint(); } c.classList.add('on'); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 260);
+  }
+  Object.keys(NAMES).forEach(function (n) {
+    var e = document.createElement('button'); e.type = 'button'; e.className = 'c'; e.dataset.c = n; e.title = NAMES[n][0]; e.setAttribute('role', 'radio'); e.setAttribute('aria-label', NAMES[n][0]); e.style.setProperty('--c', NAMES[n][1]);
+    e.addEventListener('click', function () { choose(n); }); list.appendChild(e);
+  });
+  list.addEventListener('keydown', function (e) {
+    var s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], k = Object.keys(NAMES); if (!s) return;
+    e.preventDefault(); choose(k[(k.indexOf(colour) + s + k.length) % k.length]); list.querySelector('[aria-checked=true]').focus();
+  });
+  function wake() { body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(function () { body.classList.add('idle'); }, 2600); }
+  function full() { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); }
+  function label() { b.textContent = still ? 'Play' : document.fullscreenElement ? 'Exit full screen' : 'Full screen'; bar.classList.toggle('stay', still); b.hidden = !(still || document.fullscreenEnabled); }
+  b.addEventListener('click', function () { if (still) { still = false; time = build * Klodser.LENGTH; age = 9; label(); requestAnimationFrame(tick); } else full(); });
+  var asleep = false;                 // a tap that only wakes the hidden buttons must not press one
+  addEventListener('pointerdown', function () { asleep = !still && body.classList.contains('idle'); });
+  bar.addEventListener('click', function (e) { if (asleep && e.detail) e.stopPropagation(); }, true);
+  c.addEventListener('dblclick', full);
+  addEventListener('keydown', function (e) { if (e.key === 'f' && !e.metaKey && !e.ctrlKey && document.fullscreenEnabled) full(); wake(); });
+  ['pointermove', 'pointerdown'].forEach(function (n) { addEventListener(n, wake); });
+  document.addEventListener('fullscreenchange', label);
+  addEventListener('resize', function () { if (still && draw) paint(); });
+  c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); draw = null; });
+  c.addEventListener('webglcontextrestored', function () { start(); if (still && draw) paint(); });
+  Promise.race([document.fonts.load('500 40px Figtree').catch(function () {}), new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
+    start(); label(); mark(); wake(); if (!draw) return;
+    memory('build', build + 1);         // the next visit starts with a new build
+    paint(); c.classList.add('on'); requestAnimationFrame(tick);
+  });
+})();
+</script>
+</body>
+</html>
