@@ -130,3 +130,7 @@ After a change, run `python3 web/build.py` to rebuild `web/klodser.html`. After 
 ## Credits
 
 The caption is set in [Figtree](https://github.com/erikdkennedy/figtree) by Erik Kennedy, under the [SIL Open Font License](web/font/LICENSE).
+
+## Disclaimer
+
+This is an independent project. It is not affiliated with, sponsored, authorised or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group.
