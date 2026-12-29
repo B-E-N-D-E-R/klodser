@@ -34,18 +34,41 @@ Choose the brick colour in the screensaver's options. The room takes a different
 
 ## Install
 
-You need a Mac with Apple silicon, macOS 14 or newer (tested on macOS 27), and Apple's command line tools (`xcode-select --install`).
+You need a Mac with an Apple chip (M1 or newer) and macOS 14 or newer. Klodser has been tested on macOS 27.
+
+1. **[Download Klodser.zip](https://github.com/B-E-N-D-E-R/klodser/releases/latest/download/Klodser.zip)** and double-click it to unpack it, if your browser has not already done so.
+2. Double-click `Klodser.saver`. System Settings opens and asks whether to install it. Say yes.
+3. In System Settings, go to **Wallpaper**, click **Screen Saver…** and choose **Klodser**.
+4. Click **Options…** to choose the colour of the bricks.
+
+macOS will probably block Klodser the first time, during step 2 or 3. The next section explains what to do.
+
+### If macOS blocks it
+
+macOS checks everything you download, and warns when the maker is not registered with Apple. Klodser is not, so you will probably see a message that `Klodser.saver` was not opened because Apple could not verify it. To allow it, do this once:
+
+1. Click **Done** in the message, not **Move to Trash**.
+2. Open System Settings, click **Privacy & Security** and scroll down until you see that Klodser was blocked.
+3. Click **Open Anyway**, confirm, and enter your Mac's password if it asks. The button is there for about an hour after the message. If it is gone, open Klodser again to get it back.
+4. Go back to the step you were at and try again. If macOS asks once more, choose to open it.
+
+Only do this for software you trust. All the code is here for anyone to read, and you can also build Klodser yourself, which avoids the message.
+
+### Build it yourself
+
+Open the Terminal app and install Apple's free command line tools with `xcode-select --install`. When they are installed, paste these lines:
 
 ```sh
-git clone https://github.com/B-E-N-D-E-R/klodser.git
+git clone --depth 1 https://github.com/B-E-N-D-E-R/klodser.git
 cd klodser
-sh mac/build.sh
-open mac/build/Klodser.saver
+sh mac/build.sh && open mac/build/Klodser.saver
 ```
 
-`build.sh` builds the screensaver, renders a few test frames and compares them with reference values. It downloads the caption font and installs nothing. The last line opens System Settings, which asks whether to install Klodser. Say yes, then choose Klodser in the list of screensavers. Click **Options…** to change the colour.
+`build.sh` downloads the caption font, builds the screensaver and checks a few test frames. The last line opens System Settings, which asks whether to install Klodser.
 
-To remove it, delete `Klodser.saver` from `~/Library/Screen Savers`.
+### Remove it
+
+In the Finder, choose **Go > Go to Folder…**, type `~/Library/Screen Savers` and move `Klodser.saver` to the Trash.
 
 ### In a browser
 
