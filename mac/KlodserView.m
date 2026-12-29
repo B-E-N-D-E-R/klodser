@@ -70,18 +70,22 @@ static NSString *chosen(void) { return [settings() stringForKey:@"colour"] ?: @"
 @interface KlodserView : ScreenSaverView
 @end
 
+enum { UNKNOWN, PREVIEW, REAL };
+static CFTimeInterval started; // when a view here last heard that the screensaver starts
 @implementation KlodserView {
 	CAMetalLayer *_metal; KlodserRenderer *_renderer; id<MTLCommandQueue> _queue; CADisplayLink *_link;
-	double _time, _age; NSInteger _build; CFTimeInterval _last; BOOL _wanted, _failed;
+	double _time, _age; NSInteger _build; CFTimeInterval _last; BOOL _wanted, _failed, _over; int _kind;
 }
 
 - (instancetype)initWithFrame:(NSRect)frame isPreview:(BOOL)preview {
 	if (!(self = [super initWithFrame:frame isPreview:preview])) return nil;
+	_kind = started && CACurrentMediaTime() - started > 0.4 ? PREVIEW : UNKNOWN;
 	self.animationTimeInterval = 3600;  // the display link below does the timing
 	self.wantsLayer = YES;
 	// Since macOS 14 the system often forgets to call stopAnimation and keeps old copies around.
-	// These two messages say the screensaver is over, so an old copy lets go of everything it holds.
+	// The last two messages say the screensaver is over, so an old copy lets go of everything it holds.
 	NSDistributedNotificationCenter *c = NSDistributedNotificationCenter.defaultCenter;
+	[c addObserver:self selector:@selector(began:) name:@"com.apple.screensaver.didstart" object:nil suspensionBehavior:NSNotificationSuspensionBehaviorDeliverImmediately];
 	for (NSString *n in @[@"com.apple.screensaver.willstop", @"com.apple.screensaver.didstop"])
 		[c addObserver:self selector:@selector(over:) name:n object:nil suspensionBehavior:NSNotificationSuspensionBehaviorDeliverImmediately];
 	[NSNotificationCenter.defaultCenter addObserver:self selector:@selector(changed:) name:CHANGED object:nil];
@@ -108,19 +112,28 @@ static NSString *chosen(void) { return [settings() stringForKey:@"colour"] ?: @"
 - (void)animateOneFrame {}
 - (void)drawRect:(NSRect)rect { [NSColor.blackColor setFill]; NSRectFill(rect); }
 
-- (void)startAnimation { [super startAnimation]; [self keep]; _wanted = YES; [self run]; }
-- (void)stopAnimation { [super stopAnimation]; [self keep]; [self rest]; }
-- (void)keep { [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(rest) object:nil]; }
-- (void)over:(NSNotification *)note {
-	if (self.bounds.size.width < 400 && [NSRunningApplication runningApplicationsWithBundleIdentifier:@"com.apple.systempreferences"].count) return; // the small preview plays on while System Settings is open
-	[self keep]; [self performSelector:@selector(rest) withObject:nil afterDelay:1.5]; // the message comes a little early
+// Start and stop can not be trusted. On macOS 27 each of them goes to every view in the process. System Settings makes a new preview when the settings close, and
+// sends a start for it and then a stop for the old one, so the new one is never started. The end of the screensaver stops the preview too. So the view looks
+// for itself: a second after anything happened to it, it plays if it is on show. If not, it lets go of everything, and looks again every second.
+- (void)startAnimation { [super startAnimation]; BOOL was = _over; _over = NO; [self play]; if (was) [self lookSoon]; } // the start can come after the end, if that was quick
+- (void)stopAnimation { [super stopAnimation]; _wanted = NO; _link.paused = YES; _over = _kind == REAL; [self lookSoon]; }
+- (void)viewDidMoveToWindow {
+	[super viewDidMoveToWindow]; if (!self.window) { [_link invalidate]; _link = nil; }
+	if (self.window && _wanted) [self play]; else [self lookSoon]; // one that was started before it came here plays, on show or not
 }
-- (void)viewDidMoveToWindow { [super viewDidMoveToWindow]; if (self.window) [self run]; else { [_link invalidate]; _link = nil; } }
+- (void)play { [self dontLook]; _wanted = YES; _link.paused = NO; [self run]; }
+- (void)look { if (!_over && self.window.visible) { [self play]; return; } if (_renderer) [self rest]; if (!_over && self.window) [self lookSoon]; }
+- (void)lookSoon { [self dontLook]; [self performSelector:@selector(look) withObject:nil afterDelay:1]; }
+- (void)dontLook { [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(look) object:nil]; }
+// At the end the real screensaver is over for good, on show or not, but the preview is not. Nothing says which is which, but the real ones are made about 0.2 s
+// after the message that the screensaver starts. So a view that is there when that message comes, or is made long after it, is the preview.
+- (void)began:(NSNotification *)note { started = CACurrentMediaTime(); if (_kind == UNKNOWN) _kind = PREVIEW; }
+- (void)over:(NSNotification *)note { if (_kind == UNKNOWN) _kind = REAL; if (_kind == REAL) _over = YES; [self lookSoon]; }
 - (void)setFrameSize:(NSSize)size { [super setFrameSize:size]; [self run]; }
 
 - (void)run {
 	if (!_wanted || _failed || _link || !self.window || self.bounds.size.width < 1 || self.bounds.size.height < 1) return;
-	if (!_metal) self.wantsLayer = YES;
+	if (!self.wantsLayer) self.wantsLayer = YES;
 	if (!_metal) return;
 	if (!_renderer) {
 		NSError *error = nil;
