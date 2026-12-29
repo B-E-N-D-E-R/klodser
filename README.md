@@ -96,9 +96,9 @@ At 60 FPS, each frame has a budget of 16.7 ms. Measured on a Mac Studio with an 
 
 | Resolution | GPU time per frame |
 |---|--:|
-| 1920 × 1080 | 1.2 ms |
-| 3840 × 2160 (4K) | 1.6 ms |
-| 5120 × 2880 (5K) | 2.2 ms |
+| 1920 × 1080 | 1.3 ms |
+| 3840 × 2160 (4K) | 1.7 ms |
+| 5120 × 2880 (5K) | 2.3 ms |
 
 The CPU needs about 0.1 ms more. The frame rate is capped at 60 FPS, even on faster displays, and the resolution at 5K. It uses about 280 MB of memory with one display, and frees its graphics resources when the screensaver ends.
 
@@ -117,7 +117,7 @@ The CPU needs about 0.1 ms more. The frame rate is capped at 60 FPS, even on fas
 ```sh
 # builds the screensaver, compares its frames with the browser version, measures performance
 sh mac/build.sh
-# runs the screensaver in two invisible windows, stops and restarts it, opens and closes the options (keep the display awake and unlocked)
+# runs the screensaver in two invisible windows, stops and restarts it, checks the preview and the options (keep the display awake and unlocked)
 mac/build/hostcheck mac/build/Klodser.saver
 # checks the numbers, the caption, that no bricks collide and that every landing is visible
 node tests/show.js
