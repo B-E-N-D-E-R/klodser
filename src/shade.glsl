@@ -2,7 +2,7 @@
 // filled by core.js. Lengths are in stud pitches (8 mm), z is up.
 #define CAM U[0].xyz
 #define NB int(U[4].z)
-#define COLOURED (U[86].x > 0.5)         // black bricks are nearly all reflection; coloured ones need proper shade
+#define COLOURED (U[86].x > 0.5)         // on in every room now; off gives a dark room where bricks are nearly all reflection
 #define DIM U[4].w
 #define BX 1.9875
 #define BY 0.9875

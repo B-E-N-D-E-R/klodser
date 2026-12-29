@@ -25,7 +25,7 @@ The caption in the corner always describes the bricks on screen right now:
 
 ## Six colours, or all of them
 
-Choose the brick colour in the screensaver's options. The room takes the same colour, and the light in it changes too. **Multicolour** mixes all six in the white room, and bricks that touch never share a colour.
+Choose the brick colour in the screensaver's options. The room takes a deeper shade of the same colour, so the bricks stand out. **Multicolour** mixes all six in the white room, and bricks that touch never share a colour.
 
 ![Bricks in six colours in the white room](docs/multicolour.jpg)
 
@@ -85,7 +85,7 @@ With the counts for 12 and 13 bricks hidden, a formula of the same kind predicte
 Everything is rendered in real time, so it stays sharp on large screens.
 
 - **The animation** ([`src/core.js`](src/core.js)) decides which brick lands where and when. It drops each brick onto whatever is below it, and only picks spots where you can see it land. It also lays out the caption. It is plain JavaScript: the browser version runs it directly, and the screensaver runs the same file through JavaScriptCore.
-- **The rooms** ([`src/rooms.js`](src/rooms.js)) hold the baked lighting. Each empty room was rendered once in Blender, light by light, and stored as a small grid of spline values per light. That is why six rooms fit in 19 KB.
+- **The rooms** ([`src/rooms.js`](src/rooms.js)) hold the baked lighting. Each empty room was rendered once in Blender, light by light, and stored as a small grid of spline values per light. That is why six rooms fit in 17 KB.
 - **The bricks** ([`src/shade.glsl`](src/shade.glsl)) are shaded per pixel: soft shadows between the bricks, small shadows under the studs, light that bounces off the room, and reflections of the lights and the other bricks. One shader file serves both WebGL and Metal.
 - **The size** of the bricks is true to life: 31.8 × 15.8 × 9.6 mm, with studs 4.8 mm wide and 1.7 mm high on an 8 mm grid, and sharp edges.
 - **The floor shadow** is rendered at low resolution and then blurred, which keeps it fast.
