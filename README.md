@@ -13,7 +13,7 @@
 
 ## What you see
 
-*Klodser* is Danish for bricks. One brick hangs in an empty room. A second one drops on top of it, then a third, until there are 15. The build turns slowly, clears the screen, and a new one begins. Each build takes just under a minute and is random, so you will hardly ever see the same one twice.
+*Klodser* is Danish for bricks. One brick hangs in an empty room. A second one drops on top of it, then a third, until there are 15. The build turns slowly, floats up out of view, and a new one begins. Each build takes just under a minute and is random, so you will hardly ever see the same one twice.
 
 The caption in the corner always describes the bricks on screen right now:
 
@@ -23,7 +23,7 @@ The caption in the corner always describes the bricks on screen right now:
 
 ## Six colours, or all of them
 
-Choose the brick colour in the screensaver's options. The room takes a deeper shade of the same colour, so the bricks stand out. **Multicolour** mixes all six in the light grey room, and bricks that touch never share a colour.
+Choose the brick colour in the screensaver's options. The room takes a different shade of the same colour, so the bricks stand out. **Multicolour** mixes all six in the light grey room, and bricks that touch never share a colour.
 
 ![Bricks in all six colours in the light grey room](docs/multicolour.jpg)
 
