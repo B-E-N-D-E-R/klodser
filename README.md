@@ -92,15 +92,15 @@ Everything is drawn live, so it stays sharp on large screens.
 
 ### Speed
 
-At 60 pictures a second there are 16.7 milliseconds for each picture. Measured on a Mac Studio with an M4 Max:
+At 60 FPS there are 16.7 milliseconds for each frame. Measured on a Mac Studio with an M4 Max:
 
-| Screen | Graphics time for a picture |
+| Screen | GPU time per frame |
 |---|--:|
 | 1920 × 1080 | 1.4 ms |
 | 3840 × 2160 (4K) | 1.8 ms |
 | 5120 × 2880 (5K) | 2.6 ms |
 
-The processor needs about 0.2 ms more. It never draws more than 60 pictures a second, also on faster screens, and larger screens than 5K get a 5K picture. It uses about 280 MB of memory for one screen, and when the screensaver ends it lets go of everything.
+The CPU needs about 0.2 ms more. It never runs above 60 FPS, also on faster screens, and screens larger than 5K get a 5K picture. It uses about 280 MB of memory for one screen, and when the screensaver ends it lets go of everything.
 
 ## What is where
 

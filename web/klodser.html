@@ -846,7 +846,7 @@ vec4 floorShadow(vec2 uv, vec2 px) {
   function tick(now) {
     if (still) return;
     requestAnimationFrame(tick);
-    var d = now - last; if (d < 9.5 || !draw) return; // 60 pictures a second is plenty, also on a 120 Hz screen
+    var d = now - last; if (d < 9.5 || !draw) return; // 60 FPS is plenty, also on a 120 Hz screen
     last = now; if (d > 250) d = 16;
     time += d / 1000; age += d / 1000;
     var at = Math.floor(time / Klodser.LENGTH); if (at !== build) {
