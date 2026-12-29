@@ -129,7 +129,7 @@ After a change, run `python3 web/build.py` to rebuild `web/klodser.html`. After 
 
 ## Credits
 
-- **Idea and direction:** Jens
+- **Idea and direction:** Jens Nørgaard-Offersen
 - **Code:** Claude by Anthropic
 - **Caption font:** Figtree by Erik Kennedy
 
