@@ -15,7 +15,7 @@
 
 *Klodser* is Danish for bricks. One brick hangs in an empty room. A second one drops on top of it, then a third, until there are 15. The build turns slowly, floats up out of view, and a new one begins. Each build takes just under a minute and is random.
 
-> **Fun fact:** showing every way to combine 15 bricks, one after the other, would take about 1,600,000,000,000,000,000,000 years. That is more than 100 billion times the age of the universe, so don't expect to see the same build twice.
+> **Fun fact:** showing every way to combine 15 bricks, one after the other, would take about 1,600,000,000,000,000,000,000 years. That is more than 100 billion times the age of the universe. Klodser can run non-stop for more than a year before it shows the same build twice.
 
 The caption in the corner always describes the bricks on screen right now:
 
