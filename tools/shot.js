@@ -1,4 +1,4 @@
-// node tools/shot.js <colour> <width> <height> <out-prefix> <seconds>[,<seconds>...] : saves single pictures of the web version. Needs Playwright.
+// node tools/shot.js <colour> <width> <height> <out-prefix> <seconds>[,<seconds>...] : saves single frames of the web version. Needs Playwright.
 const {chromium}=require('playwright'),fs=require('fs');const [,,colour,W,H,out,times]=process.argv;
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:+W,height:+H}});
 p.on('console',m=>console.log('page:',m.text()));p.on('pageerror',e=>console.log('ERR',e.message));

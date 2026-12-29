@@ -15,9 +15,9 @@
 
 ## What you see
 
-One brick hangs in an empty room. A second one drops on top of it, then a third, until there are 15. The build turns slowly, leaves, and a new one begins. Each build takes just under a minute and is picked at random, so you will hardly ever see the same one twice.
+One brick hangs in an empty room. A second one drops on top of it, then a third, until there are 15. The build turns slowly, clears the screen, and a new one begins. Each build takes just under a minute and is picked at random, so you will hardly ever see the same one twice.
 
-The text in the corner is always about the bricks on screen right now:
+The caption in the corner always describes the bricks on screen right now:
 
 > This is one of<br>
 > **8,274,075,616,387**<br>
@@ -25,7 +25,7 @@ The text in the corner is always about the bricks on screen right now:
 
 ## Six colours, or all of them
 
-Choose the brick colour in the screensaver's settings. The room takes the same colour, and the light in it changes too. **Multicolour** mixes all six in the white room, and bricks that touch never share a colour.
+Choose the brick colour in the screensaver's options. The room takes the same colour, and the light in it changes too. **Multicolour** mixes all six in the white room, and bricks that touch never share a colour.
 
 ![Bricks in six colours in the white room](docs/multicolour.jpg)
 
@@ -45,17 +45,17 @@ sh mac/build.sh
 open mac/build/Klodser.saver
 ```
 
-`build.sh` builds the screensaver, draws a few test pictures and compares them with how they should look. It installs nothing, and downloads only the font for the caption. The last line opens System Settings, which asks whether to install Klodser. Say yes, then pick Klodser in the list of screensavers. The colours are behind the **Options** button.
+`build.sh` builds the screensaver, renders a few test frames and compares them with reference values. It installs nothing and only downloads the caption font. The last line opens System Settings, which asks whether to install Klodser. Say yes, then pick Klodser in the list of screensavers. The colours are behind the **Options** button.
 
 To remove it, right-click Klodser in the same place and choose Delete.
 
 ### In a browser
 
-Open [`web/klodser.html`](web/klodser.html) from your copy of the repository in any modern browser. It is one file that needs no network. Move the mouse for the colour buttons, and press <kbd>F</kbd> for full screen.
+Open [`web/klodser.html`](web/klodser.html) from your copy of the repository in any modern browser. It is a single file that works offline. Move the mouse to show the colour buttons, and press <kbd>F</kbd> for full screen.
 
 ## The numbers
 
-The caption shows how many different builds are possible with that many 2×4 bricks, when all have the same colour and hold together as one piece. A build that is only turned around counts as the same one.
+The caption shows how many different builds are possible with that many 2×4 bricks, when all are the same colour and connect into one piece. Rotated copies count as the same build.
 
 | Bricks | Ways to combine them |
 |--:|--:|
@@ -82,50 +82,50 @@ With the counts for 12 and 13 bricks hidden, a formula of the same kind predicte
 
 ## How it works
 
-Everything is drawn live, so it stays sharp on large screens.
+Everything is rendered in real time, so it stays sharp on large screens.
 
-- **The show** ([`src/core.js`](src/core.js)) decides which brick lands where and when. It drops each brick onto whatever is below it, and only picks spots where you can see it land. It also lays out the caption. It is plain JavaScript: the web page runs it directly, and the screensaver runs the same file through JavaScriptCore.
-- **The rooms** ([`src/rooms.js`](src/rooms.js)) hold the light. Each empty room was rendered once in Blender, lamp by lamp, and stored as a small grid of smooth curves per lamp. That is why six rooms fit in 19 KB.
-- **The bricks** ([`src/shade.glsl`](src/shade.glsl)) are shaded for every pixel: soft shadows between the bricks, small shadows under the studs, light that bounces off the room, and reflections of the lamps and of the other bricks. One shader file serves both WebGL and Metal.
+- **The animation** ([`src/core.js`](src/core.js)) decides which brick lands where and when. It drops each brick onto whatever is below it, and only picks spots where you can see it land. It also lays out the caption. It is plain JavaScript: the browser version runs it directly, and the screensaver runs the same file through JavaScriptCore.
+- **The rooms** ([`src/rooms.js`](src/rooms.js)) hold the baked lighting. Each empty room was rendered once in Blender, light by light, and stored as a small grid of spline values per light. That is why six rooms fit in 19 KB.
+- **The bricks** ([`src/shade.glsl`](src/shade.glsl)) are shaded per pixel: soft shadows between the bricks, small shadows under the studs, light that bounces off the room, and reflections of the lights and the other bricks. One shader file serves both WebGL and Metal.
 - **The size** of the bricks is true to life: 31.8 × 15.8 × 9.6 mm, with studs 4.8 mm wide and 1.7 mm high on an 8 mm grid, and sharp edges.
-- **The floor shadow** is worked out in a small picture and then smoothed, which keeps it cheap.
+- **The floor shadow** is rendered at low resolution and then blurred, which keeps it fast.
 
-### Speed
+### Performance
 
-At 60 FPS there are 16.7 milliseconds for each frame. Measured on a Mac Studio with an M4 Max:
+At 60 FPS, each frame has a budget of 16.7 ms. Measured on a Mac Studio with an M4 Max:
 
-| Screen | GPU time per frame |
+| Resolution | GPU time per frame |
 |---|--:|
 | 1920 × 1080 | 1.4 ms |
 | 3840 × 2160 (4K) | 1.8 ms |
 | 5120 × 2880 (5K) | 2.6 ms |
 
-The CPU needs about 0.2 ms more. It never runs above 60 FPS, also on faster screens, and screens larger than 5K get a 5K picture. It uses about 280 MB of memory for one screen, and when the screensaver ends it lets go of everything.
+The CPU needs about 0.2 ms more. The frame rate is capped at 60 FPS, even on faster displays, and the resolution at 5K. It uses about 280 MB of memory with one display, and frees its graphics resources when the screensaver ends.
 
-## What is where
+## Project structure
 
-| Folder | What is in it |
+| Folder | Contents |
 |---|---|
-| [`src`](src) | The show, the rooms and the shader, shared by both versions |
+| [`src`](src) | The animation, the rooms and the shader, shared by both versions |
 | [`mac`](mac) | The screensaver itself, in Objective-C and Metal, and its build script |
-| [`web`](web) | The browser version, and `build.py` that packs it into one file |
-| [`tests`](tests) | Checks for the show, the web page and the look of both versions |
-| [`tools`](tools) | A script that saves single pictures of the web version |
+| [`web`](web) | The browser version, and `build.py`, which packs it into one file |
+| [`tests`](tests) | Tests for the animation, the browser version and the look of both versions |
+| [`tools`](tools) | A script that saves single frames from the browser version |
 
 ## Tests
 
 ```sh
-# builds the screensaver, compares its pictures with the web version, measures the speed
+# builds the screensaver, compares its frames with the browser version, measures performance
 sh mac/build.sh
-# runs it in two invisible windows, ends it and starts it again
+# runs the screensaver in two invisible windows, stops and restarts it
 mac/build/hostcheck mac/build/Klodser.saver
-# the numbers, the caption, no brick through another, every landing in sight
+# checks the numbers, the caption, that no bricks collide and that every landing is visible
 node tests/show.js
-# uses the web page like a visitor: computer, phone and "less motion" (needs Playwright)
+# tests the browser version on desktop, on a phone and with reduced motion (needs Playwright)
 node tests/page.js
 ```
 
-After a change, `python3 web/build.py` packs `web/klodser.html` again. After a change to the light, `node tests/look.js` writes down the new look for the Mac build to compare with.
+After a change, run `python3 web/build.py` to rebuild `web/klodser.html`. After a change to the lighting, run `node tests/look.js` to update the reference values the Mac build compares with.
 
 ## Credits
 
