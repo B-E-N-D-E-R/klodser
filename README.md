@@ -45,9 +45,9 @@ sh mac/build.sh
 open mac/build/Klodser.saver
 ```
 
-`build.sh` builds the screensaver, renders a few test frames and compares them with reference values. It installs nothing and only downloads the caption font. The last line opens System Settings, which asks whether to install Klodser. Say yes, then pick Klodser in the list of screensavers. The colours are behind the **Options** button.
+`build.sh` builds the screensaver, renders a few test frames and compares them with reference values. It installs nothing and only downloads the caption font. The last line opens System Settings, which asks whether to install Klodser. Say yes, then pick Klodser in the list of screensavers. The colours are behind the **Options…** button.
 
-To remove it, right-click Klodser in the same place and choose Delete.
+To remove it, delete `Klodser.saver` from `~/Library/Screen Savers`.
 
 ### In a browser
 
@@ -96,11 +96,11 @@ At 60 FPS, each frame has a budget of 16.7 ms. Measured on a Mac Studio with an 
 
 | Resolution | GPU time per frame |
 |---|--:|
-| 1920 × 1080 | 1.4 ms |
-| 3840 × 2160 (4K) | 1.8 ms |
-| 5120 × 2880 (5K) | 2.6 ms |
+| 1920 × 1080 | 1.2 ms |
+| 3840 × 2160 (4K) | 1.6 ms |
+| 5120 × 2880 (5K) | 2.2 ms |
 
-The CPU needs about 0.2 ms more. The frame rate is capped at 60 FPS, even on faster displays, and the resolution at 5K. It uses about 280 MB of memory with one display, and frees its graphics resources when the screensaver ends.
+The CPU needs about 0.1 ms more. The frame rate is capped at 60 FPS, even on faster displays, and the resolution at 5K. It uses about 280 MB of memory with one display, and frees its graphics resources when the screensaver ends.
 
 ## Project structure
 
@@ -117,7 +117,7 @@ The CPU needs about 0.2 ms more. The frame rate is capped at 60 FPS, even on fas
 ```sh
 # builds the screensaver, compares its frames with the browser version, measures performance
 sh mac/build.sh
-# runs the screensaver in two invisible windows, stops and restarts it
+# runs the screensaver in two invisible windows, stops and restarts it, opens and closes the options (keep the display awake and unlocked)
 mac/build/hostcheck mac/build/Klodser.saver
 # checks the numbers, the caption, that no bricks collide and that every landing is visible
 node tests/show.js
