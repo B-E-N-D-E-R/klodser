@@ -9,8 +9,6 @@
   <img src="docs/klodser-film.webp" width="760" alt="A build growing brick by brick in a room, changing from black to red, yellow, blue, green, white and then all colours together">
 </p>
 
-<p align="center"><a href="https://github.com/B-E-N-D-E-R/klodser/raw/main/docs/klodser.mp4">Download the film</a> (37 seconds, 1080p at 60 FPS, 9 MB)</p>
-
 <p align="center"><a href="#what-you-see">What you see</a> · <a href="#install">Install</a> · <a href="#the-numbers">The numbers</a> · <a href="#how-it-works">How it works</a></p>
 
 ## What you see
