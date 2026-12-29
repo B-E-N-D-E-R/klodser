@@ -6,8 +6,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/klodser.jpg" width="760" alt="A build of 15 bricks floating in a room, shown in six vertical bands: black, red, yellow, blue, green and white">
+  <img src="docs/klodser-film.webp" width="760" alt="A build growing brick by brick in a room, changing from black to red, yellow, blue, green, white and then all colours together">
 </p>
+
+<p align="center"><a href="https://github.com/B-E-N-D-E-R/klodser/raw/main/docs/klodser.mp4">Download the film</a> (37 seconds, 1080p at 60 FPS, 9 MB)</p>
 
 <p align="center"><a href="#what-you-see">What you see</a> · <a href="#install">Install</a> · <a href="#the-numbers">The numbers</a> · <a href="#how-it-works">How it works</a></p>
 
@@ -107,7 +109,7 @@ The CPU needs about 0.1 ms more. The frame rate is capped at 60 FPS, even on fas
 | Folder | Contents |
 |---|---|
 | [`src`](src) | The animation, the rooms and the shader, shared by both versions |
-| [`mac`](mac) | The screensaver itself, in Objective-C and Metal, and its build script |
+| [`mac`](mac) | The screensaver itself, in Objective-C and Metal, its build script, and `film.sh`, which renders the film |
 | [`web`](web) | The browser version, and `build.py`, which packs it into one file |
 | [`tests`](tests) | Tests for the animation, the browser version and the look of both versions |
 | [`tools`](tools) | A script that saves single frames from the browser version |
