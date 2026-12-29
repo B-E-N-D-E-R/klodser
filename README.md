@@ -129,14 +129,13 @@ After a change, run `python3 web/build.py` to rebuild `web/klodser.html`. After 
 
 ## Credits
 
-- **Idea and direction:** [B-E-N-D-E-R](https://github.com/B-E-N-D-E-R)
-- **Code:** [Claude](https://claude.com/claude-code) by Anthropic
-
-The caption is set in [Figtree](https://github.com/erikdkennedy/figtree) by Erik Kennedy, under the [SIL Open Font License](web/font/LICENSE).
+- **Idea and direction:** Jens
+- **Code:** Claude by Anthropic
+- **Caption font:** Figtree by Erik Kennedy
 
 ## Licence
 
-The code is available under the [MIT License](LICENSE). The caption font has its own licence, linked above.
+The code is available under the [MIT License](LICENSE). The caption font is under the [SIL Open Font License](web/font/LICENSE).
 
 ## Disclaimer
 
