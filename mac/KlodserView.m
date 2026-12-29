@@ -62,7 +62,8 @@ static NSString *chosen(void) { return [settings() stringForKey:@"colour"] ?: @"
 	[NSNotificationCenter.defaultCenter postNotificationName:CHANGED object:nil];
 }
 - (void)done:(id)sender {
-	if (_window.sheetParent) [_window.sheetParent endSheet:_window]; else { [NSApp endSheet:_window]; [_window orderOut:nil]; }
+	if (_window.sheetParent) [_window.sheetParent endSheet:_window]; else [NSApp endSheet:_window];
+	[_window orderOut:nil];
 }
 @end
 
@@ -71,7 +72,7 @@ static NSString *chosen(void) { return [settings() stringForKey:@"colour"] ?: @"
 
 @implementation KlodserView {
 	CAMetalLayer *_metal; KlodserRenderer *_renderer; id<MTLCommandQueue> _queue; CADisplayLink *_link;
-	double _time, _age; NSInteger _build; CFTimeInterval _last; BOOL _wanted, _failed; KlodserSettings *_settings;
+	double _time, _age; NSInteger _build; CFTimeInterval _last; BOOL _wanted, _failed;
 }
 
 - (instancetype)initWithFrame:(NSRect)frame isPreview:(BOOL)preview {
@@ -96,7 +97,13 @@ static NSString *chosen(void) { return [settings() stringForKey:@"colour"] ?: @"
 }
 - (BOOL)isOpaque { return YES; }
 - (BOOL)hasConfigureSheet { return YES; }
-- (NSWindow *)configureSheet { if (!_settings) _settings = [KlodserSettings new]; [_settings mark]; return _settings.window; }
+- (NSWindow *)configureSheet {
+	// One window for the whole process. System Settings holds on to the first one it gets, and it makes a new view after the settings close,
+	// so a window for each view, or a new one each time, leaves the Options button dead until System Settings is restarted.
+	static KlodserSettings *shared; if (!shared) shared = [KlodserSettings new];
+	if (shared.window.sheetParent) [shared done:nil]; // left open
+	[shared mark]; return shared.window;
+}
 - (void)changed:(NSNotification *)note { _renderer.colour = chosen(); }
 - (void)animateOneFrame {}
 - (void)drawRect:(NSRect)rect { [NSColor.blackColor setFill]; NSRectFill(rect); }
